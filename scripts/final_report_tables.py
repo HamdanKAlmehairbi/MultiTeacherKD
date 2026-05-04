@@ -214,7 +214,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-fig, axs = plt.subplots(1, 2, figsize=(11, 4.5))
+plt.rcParams.update({
+    "font.size": 14,
+    "axes.titlesize": 17,
+    "axes.labelsize": 15,
+    "xtick.labelsize": 13,
+    "ytick.labelsize": 13,
+})
+fig, axs = plt.subplots(1, 2, figsize=(14, 6))
 order = ["vanilla", "static", "bcd", "smcg", "flip", "tuned_smcg", "flip_fixed"]
 for ax, metric, label in [(axs[0], "clean", "Clean top-1 (%)"),
                           (axs[1], "mca", "mCA on CIFAR-100-C (%)")]:
@@ -230,15 +237,25 @@ for ax, metric, label in [(axs[0], "clean", "Clean top-1 (%)"),
         means.append(m * 100)
         errs.append((m - lo) * 100)
         ns.append(n)
-    bars = ax.bar(ms, means, yerr=errs, capsize=4, color=plt.cm.tab10.colors[:len(ms)])
-    ax.set_ylabel(label)
-    ax.set_title(label)
+    bars = ax.bar(ms, means, yerr=errs, capsize=6, color=plt.cm.tab10.colors[:len(ms)],
+                  edgecolor="black", linewidth=0.9)
+    ax.set_ylabel(label, fontweight="bold")
+    ax.set_title(label, fontweight="bold")
     ax.tick_params(axis="x", rotation=30)
-    for bar, n_, m_ in zip(bars, ns, means):
-        ax.text(bar.get_x() + bar.get_width() / 2, m_ + 0.2,
-                f"n={n_}", ha="center", fontsize=9)
+    for tick in ax.get_xticklabels():
+        tick.set_ha("right")
+    ax.grid(axis="y", alpha=0.35, linestyle="--")
+    ax.set_axisbelow(True)
+    # Zoom y-axis to the range of the data so per-method differences are visible
+    if means:
+        lo = max(0, min(means) - max(errs) - 4)
+        hi = max(means) + max(errs) + 4
+        ax.set_ylim(lo, hi)
+    for bar, n_, m_, e_ in zip(bars, ns, means, errs):
+        ax.text(bar.get_x() + bar.get_width() / 2, m_ + e_ + 0.35,
+                f"n={n_}", ha="center", fontsize=12, fontweight="bold")
 fig.tight_layout()
-fig.savefig(REPORT / "final_methods_bar.png", dpi=150)
+fig.savefig(REPORT / "final_methods_bar.png", dpi=150, bbox_inches="tight")
 
 print(f"\n\n[wrote] {REPORT}/final_summary.csv")
 print(f"[wrote] {REPORT}/final_metrics.csv")
