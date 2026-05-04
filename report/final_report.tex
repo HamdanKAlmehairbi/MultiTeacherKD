@@ -94,11 +94,11 @@ The CIFAR-100-C benchmark~\cite{hendrycks2019cc} applies 19 corruption types (no
 \section{Method}
 
 \subsection{Architecture}
-\textbf{Student:} \texttt{mobilenetv3\_small\_075} from timm~\cite{timm}. 1{,}119{,}372 parameters, 1{,}571{,}600 MACs per forward pass, 4.49~MB fp32 / 1.28~MB int8 ONNX. This is the model we deploy.
+\textbf{Student:} \texttt{mobilenetv3\_small\_075}~\cite{howard2019mobilenetv3} from timm~\cite{timm}. 1{,}119{,}372 parameters, 1{,}571{,}600 MACs per forward pass, 4.49~MB fp32 / 1.28~MB int8 ONNX~\cite{onnxruntime}. This is the model we deploy.
 
-\textbf{Generalist teacher $T_g$:} ResNet-50 trained 200 epochs on CIFAR-100 from scratch (SGD, momentum, cosine LR, label smoothing 0.1). Test top-1: 63.15\%. The 32$\times$32 ImageNet stem is a known architectural mismatch that limits absolute accuracy; we accept this because the comparison is between distillation methods, not against published numbers. Calibration $\tau_\text{eval}{=}1.08$.
+\textbf{Generalist teacher $T_g$:} ResNet-50~\cite{he2016resnet} trained 200 epochs on CIFAR-100~\cite{krizhevsky2009cifar} from scratch (SGD with momentum, cosine annealing LR~\cite{loshchilov2017sgdr}, label smoothing 0.1~\cite{szegedy2016rethinking}). Test top-1: 63.15\%. The 32$\times$32 ImageNet stem is a known architectural mismatch that limits absolute accuracy; we accept this because the comparison is between distillation methods, not against published numbers. Calibration $\tau_\text{eval}{=}1.08$.
 
-\textbf{Specialist teacher V2 (mining-free):} DenseNet-121 fine-tuned 30 epochs from $T_g$ with RandAugment-M9-N2 (heavy augmentation, no hard-sample mining). Test top-1: 63.74\%. V2 is the primary specialist by pre-registration; the V1 (hard-sample mining) variant is reserved for an H4 fairness check.
+\textbf{Specialist teacher V2 (mining-free):} DenseNet-121~\cite{huang2017densenet} fine-tuned 30 epochs from $T_g$ with RandAugment-M9-N2~\cite{cubuk2020randaugment} (heavy augmentation, no hard-sample mining). Test top-1: 63.74\%. V2 is the primary specialist by pre-registration; the V1 (hard-sample mining) variant is reserved for an H4 fairness check.
 
 \textbf{Why two teachers?} ResNet (residual) and DenseNet (dense connectivity) have complementary inductive biases; pairing them tests whether the student benefits from architecture diversity, not just from extra capacity.
 
@@ -185,11 +185,11 @@ Flip           & 5 & 52.89 $\pm$ 0.92 & 37.92 $\pm$ 1.89 \\
 \end{center}
 \end{table}
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=\columnwidth]{final_methods_bar.png}}
+\begin{figure*}[htbp]
+\centerline{\includegraphics[width=0.85\textwidth]{final_methods_bar.png}}
 \caption{Method-level mean clean top-1 (left) and mCA (right) with 95\% CI bars. $n$ labeled above each bar.}
 \label{fig:bar}
-\end{figure}
+\end{figure*}
 
 \textbf{The ``Flip wins OOD'' claim is not statistically supported.} A paired $t$-test between Flip ($n{=}5$) and SMCG ($n{=}5$) on mCA gives $p{=}0.41$ (Wilcoxon $p{=}0.44$). The seed-42 Flip $-$ SMCG mCA gap of $+1.12$ pts (40.44 $-$ 39.32) was within plausible single-seed variance, and the multi-seed differential moves the \emph{other} direction --- Flip 37.92, SMCG 38.54, Flip is \emph{lower} by $0.62$ pts on average.
 
@@ -439,6 +439,14 @@ Prepared for the MBZUAI TinyML course. We thank the course staff for HPC access 
 \bibitem{zhou2024govern} Y. Zhou et~al., ``GOVERN: Group-wise dynamic teacher selection,'' \emph{EMNLP Industry}, 2024.
 \bibitem{sariyildiz2024unic} M. Sariyildiz et~al., ``UNIC: Universal classifiers via complementary teacher regulation,'' \emph{arXiv}, 2024. \url{https://arxiv.org/abs/2408.05088}
 \bibitem{timm} R. Wightman, ``PyTorch image models,'' \url{https://github.com/rwightman/pytorch-image-models}, 2019.
+\bibitem{howard2019mobilenetv3} A. Howard, M. Sandler, G. Chu, L.-C. Chen, B. Chen, M. Tan, W. Wang, Y. Zhu, R. Pang, V. Vasudevan, Q. V. Le, and H. Adam, ``Searching for MobileNetV3,'' \emph{ICCV}, 2019. \url{https://arxiv.org/abs/1905.02244}
+\bibitem{he2016resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' \emph{CVPR}, 2016. \url{https://arxiv.org/abs/1512.03385}
+\bibitem{huang2017densenet} G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely connected convolutional networks,'' \emph{CVPR}, 2017. \url{https://arxiv.org/abs/1608.06993}
+\bibitem{krizhevsky2009cifar} A. Krizhevsky, ``Learning multiple layers of features from tiny images,'' Tech. Rep., University of Toronto, 2009.
+\bibitem{cubuk2020randaugment} E. D. Cubuk, B. Zoph, J. Shlens, and Q. V. Le, ``RandAugment: Practical automated data augmentation with a reduced search space,'' \emph{CVPR Workshops}, 2020. \url{https://arxiv.org/abs/1909.13719}
+\bibitem{loshchilov2017sgdr} I. Loshchilov and F. Hutter, ``SGDR: Stochastic gradient descent with warm restarts,'' \emph{ICLR}, 2017. \url{https://arxiv.org/abs/1608.03983}
+\bibitem{szegedy2016rethinking} C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna, ``Rethinking the inception architecture for computer vision,'' \emph{CVPR}, 2016. \url{https://arxiv.org/abs/1512.00567}
+\bibitem{onnxruntime} ONNX Runtime developers, ``ONNX Runtime: cross-platform, high-performance ML inferencing and training accelerator,'' \url{https://onnxruntime.ai/}, 2018--present.
 \end{thebibliography}
 
 \appendices
