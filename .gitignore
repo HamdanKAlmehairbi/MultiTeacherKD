@@ -49,3 +49,10 @@ outputs/_smcg_tune/*
 
 # PAUL working state — keep
 !.paul/
+
+# Internal / process docs not for public repo
+docs/superpowers/
+PROGRESS.md
+CONTEXT.md
+TinyMLReport.tex
+report/draft.md
