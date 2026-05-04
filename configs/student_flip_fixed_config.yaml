@@ -1,0 +1,26 @@
+defaults:
+  - data: cifar100
+  - model: mobilenetv3_small
+  - distill: flip
+  - optim: sgd_cosine_cifar
+  - perf: fast
+  - _self_
+
+seed: 0
+device: cuda
+flip_epochs: [80, 160]
+base_alpha_s: 0.2
+initial_mode: G
+
+cache_g: null
+cache_s: null
+probe_g: null
+probe_s: null
+
+output_dir: outputs/_sprint/flip_fixed/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

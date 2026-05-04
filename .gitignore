@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Project artifacts (heavy: caches, raw data, training outputs)
+data/
+wandb/
+cache/
+teachers/
+HPC-Content/
+*.pt
+*.ckpt
+*.tflite
+
+# Default-ignore the entire outputs tree...
+outputs/*
+
+# ...but selectively un-ignore the report-relevant artifacts:
+!outputs/_report
+!outputs/edge
+!outputs/_smcg_tune
+!outputs/manifest_runs.log
+!outputs/sprint_master.log
+!outputs/_sprint
+# Inside outputs/_sprint, only one representative run's figures
+outputs/_sprint/*
+!outputs/_sprint/flip
+outputs/_sprint/flip/*
+!outputs/_sprint/flip/s0
+outputs/_sprint/flip/s0/*
+!outputs/_sprint/flip/s0/figs
+# inside outputs/edge, keep the deployable ONNX artifacts (fp32 + int8 are <6MB total)
+# inside outputs/_smcg_tune, only keep the tuning trace
+outputs/_smcg_tune/*
+!outputs/_smcg_tune/tune.jsonl
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# PAUL working state — keep
+!.paul/

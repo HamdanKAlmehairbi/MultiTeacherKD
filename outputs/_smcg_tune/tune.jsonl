@@ -1,0 +1,5 @@
+{"alpha": 0.1, "cal_top1": 0.1726}
+{"alpha": 0.2, "cal_top1": 0.1802}
+{"alpha": 0.3, "cal_top1": 0.1892}
+{"alpha": 0.4, "cal_top1": 0.1836}
+{"alpha": 0.5, "cal_top1": 0.175}

@@ -1,0 +1,11 @@
+# eps_sat frozen from Phase 02 CKA noise-floor pilot (2026-04-16):
+#   mean 0.0606, std 0.00227, 3x std = 0.00680.
+# Other thresholds remain pilot values; frozen in Phase 04-02 IID-validation sweep.
+check_interval_K: 200
+eps_sat: 0.0068
+u_hi: 0.45
+p_lo: 0.005
+D_min_g: 2.0
+D_min_s: 2.0
+ema_beta: 0.9
+tau_ctrl: 1.0

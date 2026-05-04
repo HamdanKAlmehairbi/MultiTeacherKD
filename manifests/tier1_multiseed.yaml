@@ -1,0 +1,36 @@
+common:
+  cache_g: cache/Tg/logits.pt
+  cache_s: cache/V2/logits.pt
+  probe_g: cache/Tg/probe.pt
+  probe_s: cache/V2/probe.pt
+  optim.epochs: 240
+  +train.checkpoint_every_epochs: 20
+
+jobs:
+  # Flip — headline. 4 new seeds, joining existing seed=42.
+  - {name: flip-s0, method: flip, script: scripts/train_flip.py,
+     output_dir: outputs/_sprint/flip/s0, overrides: {seed: 0}}
+  - {name: flip-s1, method: flip, script: scripts/train_flip.py,
+     output_dir: outputs/_sprint/flip/s1, overrides: {seed: 1}}
+  - {name: flip-s2, method: flip, script: scripts/train_flip.py,
+     output_dir: outputs/_sprint/flip/s2, overrides: {seed: 2}}
+  - {name: flip-s3, method: flip, script: scripts/train_flip.py,
+     output_dir: outputs/_sprint/flip/s3, overrides: {seed: 3}}
+
+  # SMCG — head-to-head comparator. 4 new seeds.
+  - {name: smcg-s0, method: smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/smcg/s0, overrides: {seed: 0}}
+  - {name: smcg-s1, method: smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/smcg/s1, overrides: {seed: 1}}
+  - {name: smcg-s2, method: smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/smcg/s2, overrides: {seed: 2}}
+  - {name: smcg-s3, method: smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/smcg/s3, overrides: {seed: 3}}
+
+  # BCD — clean-accuracy claim. 2 new seeds.
+  - {name: bcd-s0, method: bcd, script: scripts/train_bcd.py,
+     output_dir: outputs/_sprint/bcd/s0, overrides: {seed: 0}}
+  - {name: bcd-s1, method: bcd, script: scripts/train_bcd.py,
+     output_dir: outputs/_sprint/bcd/s1, overrides: {seed: 1}}
+
+  # Vanilla & Static reuse existing seed=42 only (no multi-seed needed for floor baselines).

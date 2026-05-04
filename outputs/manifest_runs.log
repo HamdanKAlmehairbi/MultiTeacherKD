@@ -1,0 +1,57 @@
+
+=== manifest manifests/_smoke.yaml @ 2026-05-03 03:47:19 ===
+[start] smoke-bcd-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_bcd.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=2 optim.warmup_epochs=1 +train.checkpoint_every_epochs=1 seed=0 output_dir=outputs/_smoke/orch/bcd_s0
+[end]   smoke-bcd-s0 rc=0 dur_s=171.0
+[start] smoke-flip-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=2 optim.warmup_epochs=1 +train.checkpoint_every_epochs=1 seed=0 output_dir=outputs/_smoke/orch/flip_s0
+
+=== manifest manifests/tier1_multiseed.yaml @ 2026-05-03 04:10:46 ===
+[start] flip-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 output_dir=outputs/_sprint/flip/s0
+[end]   flip-s0 rc=0 dur_s=2142.7
+[start] flip-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 output_dir=outputs/_sprint/flip/s1
+[end]   flip-s1 rc=0 dur_s=2130.6
+[start] flip-s2 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=2 output_dir=outputs/_sprint/flip/s2
+[end]   flip-s2 rc=0 dur_s=2103.6
+[start] flip-s3 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=3 output_dir=outputs/_sprint/flip/s3
+[end]   flip-s3 rc=0 dur_s=2058.2
+[start] smcg-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 output_dir=outputs/_sprint/smcg/s0
+[end]   smcg-s0 rc=0 dur_s=10596.3
+[start] smcg-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 output_dir=outputs/_sprint/smcg/s1
+[end]   smcg-s1 rc=0 dur_s=10580.0
+[start] smcg-s2 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=2 output_dir=outputs/_sprint/smcg/s2
+[end]   smcg-s2 rc=0 dur_s=26632.4
+[start] smcg-s3 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=3 output_dir=outputs/_sprint/smcg/s3
+[end]   smcg-s3 rc=0 dur_s=14362.5
+[start] bcd-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_bcd.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 output_dir=outputs/_sprint/bcd/s0
+[end]   bcd-s0 rc=0 dur_s=10978.1
+[start] bcd-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_bcd.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 output_dir=outputs/_sprint/bcd/s1
+[end]   bcd-s1 rc=0 dur_s=10993.6
+
+=== manifest manifests/tier2_audit_fix.yaml @ 2026-05-04 06:00:45 ===
+[start] tuned-smcg-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 +distill.init_alpha=0.3 output_dir=outputs/_sprint/tuned_smcg/s0
+[end]   tuned-smcg-s0 rc=0 dur_s=10950.1
+[start] tuned-smcg-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_smcg.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 +distill.init_alpha=0.3 output_dir=outputs/_sprint/tuned_smcg/s1
+[end]   tuned-smcg-s1 rc=0 dur_s=10990.8
+[start] flip-fixed-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip_fixed.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 +flip_epochs=[80,160] output_dir=outputs/_sprint/flip_fixed/s0
+[end]   flip-fixed-s0 rc=1 dur_s=4.5
+[start] flip-fixed-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip_fixed.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 +flip_epochs=[80,160] output_dir=outputs/_sprint/flip_fixed/s1
+[end]   flip-fixed-s1 rc=1 dur_s=4.2
+
+=== manifest manifests/tier1_multiseed.yaml @ 2026-05-04 14:51:28 ===
+[skip] flip-s0 already done
+[skip] flip-s1 already done
+[skip] flip-s2 already done
+[skip] flip-s3 already done
+[skip] smcg-s0 already done
+[skip] smcg-s1 already done
+[skip] smcg-s2 already done
+[skip] smcg-s3 already done
+[skip] bcd-s0 already done
+[skip] bcd-s1 already done
+
+=== manifest manifests/tier2_audit_fix.yaml @ 2026-05-04 14:51:28 ===
+[skip] tuned-smcg-s0 already done
+[skip] tuned-smcg-s1 already done
+[start] flip-fixed-s0 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip_fixed.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=0 +flip_epochs=[80,160] output_dir=outputs/_sprint/flip_fixed/s0
+[end]   flip-fixed-s0 rc=0 dur_s=1894.6
+[start] flip-fixed-s1 status=pending cmd=C:\Users\Hamda\miniconda3\python.exe scripts/train_flip_fixed.py cache_g=cache/Tg/logits.pt cache_s=cache/V2/logits.pt probe_g=cache/Tg/probe.pt probe_s=cache/V2/probe.pt optim.epochs=240 +train.checkpoint_every_epochs=20 seed=1 +flip_epochs=[80,160] output_dir=outputs/_sprint/flip_fixed/s1
+[end]   flip-fixed-s1 rc=0 dur_s=1859.0

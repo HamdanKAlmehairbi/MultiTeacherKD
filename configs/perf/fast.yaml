@@ -1,0 +1,6 @@
+# GPU optimization flags — safe defaults for Ada Lovelace (RTX 4070/4080/4090).
+# Disable by overriding perf.amp=none perf.compile=false.
+amp: bf16            # "bf16" | "fp16" | "none"; bf16 is stable on Ada without GradScaler
+compile: false       # torch.compile needs Triton; Linux GPU only. Override perf.compile=true on Linux.
+cudnn_benchmark: true
+tf32: true

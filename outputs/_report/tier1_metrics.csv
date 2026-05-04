@@ -1,0 +1,11 @@
+method,run_dir,clean_top1,mca
+flip,outputs\_sprint\flip\s0,0.5232,0.3814673684210526
+flip,outputs\_sprint\flip\s1,0.5281,0.37435894736842107
+flip,outputs\_sprint\flip\s2,0.541,0.3693557894736842
+flip,outputs\_sprint\flip\s3,0.5301,0.3663368421052632
+smcg,outputs\_sprint\smcg\s0,,0.39285473684210526
+smcg,outputs\_sprint\smcg\s1,,0.37636315789473684
+smcg,outputs\_sprint\smcg\s2,,0.3691115789473684
+smcg,outputs\_sprint\smcg\s3,,0.3952052631578947
+bcd,outputs\_sprint\bcd\s0,,0.3913052631578947
+bcd,outputs\_sprint\bcd\s1,,0.37845894736842106

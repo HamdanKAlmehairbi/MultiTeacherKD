@@ -1,0 +1,12 @@
+# @package _global_
+optim:
+  epochs: 3
+  warmup_epochs: 1
+data:
+  num_workers: 0
+controller:
+  check_interval_K: 50
+  eps_sat: 0.05
+  D_min_g: 1.0
+  D_min_s: 1.0
+smoke: true

@@ -1,0 +1,11 @@
+name: densenet121
+pretrained: false
+num_classes: 100
+augmentation: light
+init_from: null   # set to T_g checkpoint path in real training
+role: specialist_v1
+mining:
+  enabled: true
+  top_fraction: 0.30
+  oversample_factor: 3.0
+  rank_path: null  # JSON of per-sample (idx -> hardness score), produced by rank_hard_samples.py (deferred)

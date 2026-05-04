@@ -1,0 +1,505 @@
+\documentclass[conference]{IEEEtran}
+% \IEEEoverridecommandlockouts removed — unused
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Hard-Switched and Soft-Switched Multi-Teacher Knowledge Distillation with CKA-Saturation Triggers for TinyML Students}
+
+\author{\IEEEauthorblockN{Hamdan Almehairbi}
+\IEEEauthorblockA{\textit{MBZUAI} \\
+Abu Dhabi, UAE \\
+Hamdan.Almehairbi@mbzuai.ac.ae}
+\and
+\IEEEauthorblockN{Majid Ibrahim}
+\IEEEauthorblockA{\textit{MBZUAI} \\
+Abu Dhabi, UAE \\
+Majid.Ibrahim@mbzuai.ac.ae}
+}
+
+\maketitle
+
+\begin{abstract}
+Multi-teacher knowledge distillation typically combines teachers via continuous adaptive weighting. We investigate whether \emph{switching} teacher dominance --- hard (BCD), smooth (SMCG), or soft-switched (Flip) --- using Centered Kernel Alignment (CKA) plateaus as a switch trigger, produces measurably different students. We trained a 1.12M-parameter MobileNetV3-Small student under five distillation regimes for 240 epochs each, with multi-seed verification (n up to 5), and evaluated on CIFAR-100 clean and CIFAR-100-C (19 corruption types $\times$ 5 severities). A pre-registered single-seed result that placed Flip at 40.44\% mean corruption accuracy (mCA) --- the OOD headline of the original framing --- \textbf{does not reproduce at multi-seed}. Mean Flip mCA across $n{=}5$ seeds is 37.92\% $\pm$ 1.89, statistically indistinguishable from SMCG (38.54\% $\pm$ 1.46, paired-$t$ $p{=}0.41$) and BCD (38.33\% $\pm$ 1.72, $p{=}0.06$). BCD retains its clean-accuracy advantage (54.23\% vs Flip 52.89\%, $p{=}0.034$). Two pre-registered audit-fix experiments reveal that (i) tuning the SMCG gate's \texttt{init\_alpha} from 0.2 to 0.3 \emph{hurt} OOD by ${\sim}1.3$ mCA points, and (ii) replacing the CKA controller with a fixed-epoch schedule produced statistically identical results to the CKA-triggered version (37.79 vs 37.92, paired-$t$ $p{=}0.98$ at $n{=}2$). A per-corruption breakdown shows methods do not behave uniformly: SMCG dominates noise corruptions, BCD dominates structured-distortion corruptions, Flip leads on only one of nineteen corruption types (zoom blur, by 0.03 pts). We export the best multi-seed student (BCD seed~0) to ONNX with PTQ int8 (1.28~MB, 3.51$\times$ compression). The project's most important contribution turns out to be methodological: the multi-seed verification process \emph{caught} a failed reproduction that would have been the headline of a single-seed report.
+\end{abstract}
+
+\begin{IEEEkeywords}
+knowledge distillation, multi-teacher, TinyML, CKA, corruption robustness, statistical reproducibility, MobileNetV3, edge deployment
+\end{IEEEkeywords}
+
+\section{Introduction}
+Knowledge distillation (KD) is the standard mechanism for compressing large neural networks into edge-deployable students~\cite{hinton2015}. With a single teacher, the recipe is well-established. The interesting open question is how to combine \emph{multiple} teachers, because pairing a generalist with a specialist consistently beats either alone --- if you combine them well.
+
+Recent multi-teacher KD work~\cite{liu2020amtml,gong2024bomd,yang2025mtkdrl,sariyildiz2024unic,zhou2024govern} almost universally uses \textbf{continuous adaptive weighting} between teachers: the student receives a smooth blend whose ratio is learned or adapted online. The orthogonal alternative --- \emph{switching} the dominant teacher discretely, in regimes --- has been less explored. In particular, no prior work uses a representation-alignment signal (Centered Kernel Alignment, CKA~\cite{kornblith2019cka}) as the \textbf{trigger} for when to switch. Wang et~al.~\cite{wang2024cka} used CKA as a loss term to push student features toward the teacher; we use it as a controller signal.
+
+This project compares five distillation regimes on a TinyML-scale student:
+\begin{itemize}
+    \item \textbf{Vanilla KD}~\cite{hinton2015}: single-teacher baseline.
+    \item \textbf{Static averaging}: 50/50 dumb blend of two teachers.
+    \item \textbf{BCD}: hard switch --- at any step exactly one teacher contributes gradient; mode flips when CKA between student and active teacher plateaus.
+    \item \textbf{SMCG}: smooth gating --- both teachers always active, with a learned sigmoid gate over CKA, entropy, and plateau signals.
+    \item \textbf{Flip}: regime-gated soft switching --- both teachers always active at 80/20 dominance, with the ratio inverting to 20/80 at CKA-saturation triggers.
+\end{itemize}
+
+A single-seed pilot at 240 epochs had positioned Flip as the best method on corruption robustness (40.44\% mCA), and the project narrative was built around that result. The methodology audit conducted before the final sprint (Section~\ref{sec:audit}) identified eight gaps; the most critical was that the Flip headline was not multi-seed verified, while run-to-run noise in the project is documented at ${\sim}1$ mCA point --- comparable to the gap Flip claimed over its competitors. This report is the result of running the multi-seed verification, plus two audit-fix experiments, and then re-examining what the data actually says.
+
+\textbf{Contributions:}
+\begin{enumerate}
+    \item A reproducible, mid-run-resumable, multi-seed pipeline for fair comparison of multi-teacher KD methods at 240 epochs on a 4070-class laptop.
+    \item Multi-seed verification of all major method comparisons, with paired statistical tests revealing that the project's pre-sprint headline does not reproduce.
+    \item Two pre-registered audit-fix experiments that close two of the eight identified methodology gaps, and produce two informative negative results: (a) tuning SMCG on a clean-accuracy proxy worsens OOD, (b) the CKA controller is statistically redundant with a fixed schedule.
+    \item A per-corruption breakdown showing methods have qualitatively different failure modes that aggregate mCA hides.
+    \item PTQ int8 edge-deployment artifacts for the best multi-seed student (1.28~MB, 1.57M MACs).
+    \item A statistical power analysis quantifying what the negative results do and do not rule out.
+\end{enumerate}
+
+\section{Background}
+
+\subsection{Knowledge Distillation}
+Standard KD~\cite{hinton2015} trains a small student to imitate a larger teacher's softmax distribution. With temperature $\tau$ on logits $z$:
+\begin{equation}
+\mathcal{L}_\text{KD} = \mathrm{CE}(z_S, y) + \lambda \tau^2 \cdot \mathrm{KL}\!\left(\frac{z_T}{\tau} \,\big\|\, \frac{z_S}{\tau}\right) \label{eq:kd}
+\end{equation}
+where $z_S, z_T$ are student and teacher logits and $y$ is the hard label. The temperature softens distributions, exposing ``dark knowledge'' beyond the argmax.
+
+\subsection{Multi-Teacher Adaptive Weighting}
+With teachers $T_g$ (generalist) and $T_s$ (specialist) producing logits $z_g, z_s$, a continuous gate produces $\alpha_s \in [0,1]$:
+\begin{equation}
+\mathcal{L} = \mathrm{CE} + \lambda \big[(1{-}\alpha_s)\mathrm{KL}(z_g/\tau \| z_S/\tau) + \alpha_s \mathrm{KL}(z_s/\tau \| z_S/\tau)\big] \label{eq:multi}
+\end{equation}
+AMTML-KD~\cite{liu2020amtml} learns per-instance $\alpha_s$, BOMD~\cite{gong2024bomd} formulates $\alpha_s$ via bi-level optimization, MTKD-RL~\cite{yang2025mtkdrl} trains an RL agent to output $\alpha_s$ from cosine and KL signals. All produce \emph{continuous} $\alpha_s$.
+
+\subsection{Centered Kernel Alignment}
+Linear CKA~\cite{kornblith2019cka} measures representation similarity between two networks on a fixed probe set $X$:
+\begin{equation}
+\mathrm{CKA}(X_S, X_T) = \frac{\|X_S^\top X_T\|_F^2}{\|X_S^\top X_S\|_F \cdot \|X_T^\top X_T\|_F} \label{eq:cka}
+\end{equation}
+CKA${=}1$ means identical representations; CKA${=}0$ means orthogonal. Wang et~al.~\cite{wang2024cka} added CKA as a loss term in KD. We use CKA differently: the \emph{plateau} of $\Delta\text{CKA}$ between student and active teacher is the signal that the student has ``absorbed'' that teacher's representation, and is our trigger to switch.
+
+\subsection{Corruption Robustness}
+The CIFAR-100-C benchmark~\cite{hendrycks2019cc} applies 19 corruption types (noise, blur, weather, digital) at 5 severity levels. Mean Corruption Accuracy (mCA) is the average top-1 across all $19 \times 5 = 95$ conditions. mCA is increasingly recognized as more deployment-relevant than clean accuracy~\cite{zhang2025shiftkd}, especially for edge models that face noisy real-world inputs.
+
+\section{Method}
+
+\subsection{Architecture}
+\textbf{Student:} \texttt{mobilenetv3\_small\_075} from timm~\cite{timm}. 1{,}119{,}372 parameters, 1{,}571{,}600 MACs per forward pass, 4.49~MB fp32 / 1.28~MB int8 ONNX. This is the model we deploy.
+
+\textbf{Generalist teacher $T_g$:} ResNet-50 trained 200 epochs on CIFAR-100 from scratch (SGD, momentum, cosine LR, label smoothing 0.1). Test top-1: 63.15\%. The 32$\times$32 ImageNet stem is a known architectural mismatch that limits absolute accuracy; we accept this because the comparison is between distillation methods, not against published numbers. Calibration $\tau_\text{eval}{=}1.08$.
+
+\textbf{Specialist teacher V2 (mining-free):} DenseNet-121 fine-tuned 30 epochs from $T_g$ with RandAugment-M9-N2 (heavy augmentation, no hard-sample mining). Test top-1: 63.74\%. V2 is the primary specialist by pre-registration; the V1 (hard-sample mining) variant is reserved for an H4 fairness check.
+
+\textbf{Why two teachers?} ResNet (residual) and DenseNet (dense connectivity) have complementary inductive biases; pairing them tests whether the student benefits from architecture diversity, not just from extra capacity.
+
+\subsection{The Five Methods Compared}
+All methods share the same student, same teacher pair, identical FKD-style cached teacher logits, identical augmentation, identical compute budget. Differences are isolated to the loss formulation.
+
+\textbf{1) Vanilla KD.} Equation~\ref{eq:kd} with $T_g$ only. Floor baseline.
+
+\textbf{2) Static averaging.} Equation~\ref{eq:multi} with fixed $\alpha_s{=}0.5$. Naive multi-teacher floor.
+
+\textbf{3) BCD --- Block Coordinate Descent.} At each step, mode is either G or S. Loss in mode G: $\mathcal{L} = \mathrm{CE} + \lambda \mathrm{KL}(z_g/\tau \| z_S/\tau)$ (specialist contributes \emph{zero} gradient). Mode S analogous. Mode flips on CKA trigger described in Section~\ref{sec:controller}.
+
+\textbf{4) SMCG --- Signal-Matched Continuous Gating.} A small MLP gate $g: \mathbb{R}^4 \to [0,1]$ produces $\alpha_s = \sigma(g(\Delta\text{CKA}_g, \Delta\text{CKA}_s, u_t, p_t))$. Both teachers always active per Equation~\ref{eq:multi}. Per pre-registration, the gate is frozen at init (only \texttt{init\_alpha} is tuned offline; see Section~\ref{sec:audit-fix}).
+
+\textbf{5) Flip --- regime-gated soft switching (proposed).} Combines BCD's mode state machine with SMCG's always-active dual teachers. With base ratio $\alpha_b{=}0.2$:
+\begin{equation}
+\alpha_s^\text{eff} = \begin{cases} \alpha_b & \text{if mode}{=}G \\ 1 - \alpha_b & \text{if mode}{=}S \end{cases}
+\end{equation}
+The non-dominant teacher always contributes ${\geq}20\%$ gradient (never zero). Mode flips on the same CKA trigger as BCD. This was originally hypothesized to combine the best of both: regime-switching benefit (from BCD) plus persistent generalist anchor (from SMCG).
+
+\subsection{Controller and CKA-Saturation Trigger}
+\label{sec:controller}
+The controller fires every $K{=}200$ training steps. It computes:
+\begin{itemize}
+    \item $\text{CKA}_g, \text{CKA}_s$: linear CKA (Equation~\ref{eq:cka}) between student penultimate features and each teacher's, on a fixed 4096-image class-stratified probe buffer with deterministic indices.
+    \item $\Delta\text{CKA}_a = \text{CKA}_a - \text{CKA}_a^{\text{prev}}$ for $a \in \{g,s\}$.
+    \item $u_t$: batch-normalized entropy of student logits (raw softmax, $\tau_\text{ctrl}{=}1.0$).
+    \item $p_t$: relative cross-entropy progress (EMA-based).
+\end{itemize}
+
+\textbf{Trigger $G \to S$:} $\Delta\text{CKA}_g < \varepsilon_\text{sat}$ AND $(u_t > 0.45$ OR $p_t < 0.005)$ AND dwell ${\geq}2$ epochs.\\
+\textbf{Trigger $S \to G$:} $\Delta\text{CKA}_s < \varepsilon_\text{sat}$ AND dwell ${\geq}2$ epochs.
+
+The threshold $\varepsilon_\text{sat}{=}0.0068$ is set as $3 \times$ the standard deviation of CKA noise, measured separately on a random-init student against $T_g$ across 5 different probe samples (mean $\sigma{=}0.00227$, frozen as pre-registration item). At 240~epochs the controller fires 80--85 transitions for Flip, comparable for BCD --- approximately one switch per 2.9 epochs, faster than the 2-epoch minimum dwell, so the controller is actively steering rather than sitting in one mode.
+
+\subsection{Three-Temperature Design}
+A subtle but important pre-registration choice: three temperature scalars never tied:
+\begin{center}
+\begin{tabular}{ll}
+$\tau_\text{KD}=4.0$ (training loss only) \\
+$\tau_\text{ctrl}=1.0$ (controller signals: raw softmax) \\
+$\tau_\text{eval}$ (reporting: per-teacher NLL fit, never train/control)
+\end{tabular}
+\end{center}
+
+This was discovered necessary during auditing: using one temperature creates a hidden confound where the controller steers based on calibration artifacts rather than learning dynamics. Separating the three guarantees the controller cannot react to calibration choices.
+
+\subsection{Caching Protocol (FKD)}
+Following FKD~\cite{shen2022fkd}, all teacher logits on the 50{,}000-image train set are cached once (${\sim}10$~MB fp16 per teacher) and reused across all method runs. Penultimate features on the 4096-image probe buffer are also cached per teacher. This guarantees that no method gets an unfair compute advantage and that the only thing varying across methods is the loss formulation.
+
+\section{Experimental Setup}
+
+\subsection{Multi-Seed Sprint Design}
+Tier-1 added 4 new seeds (\texttt{s0}--\texttt{s3}) on top of an existing seed-42 reference for Flip and SMCG, and 2 new seeds for BCD. Vanilla and Static reuse the seed-42 reference only --- they are floor baselines for the comparison ``every multi-teacher method beats them'', for which $n{=}1$ is sufficient. Tier-2 introduced two audit-fix experiments at $n{=}2$ seeds each (Section~\ref{sec:audit-fix}).
+
+\subsection{Statistical Protocol}
+Per pre-registration: paired $t$-test (Student) plus Wilcoxon signed-rank as non-parametric backup, both reported. Confidence intervals at 95\% via Student-$t$ on each method's per-seed values. We also report a statistical power note (Section~\ref{sec:power}).
+
+\subsection{Compute and Infrastructure}
+All training was run on a single ASUS TUF laptop with RTX 4070 mobile (8~GB VRAM), bf16 AMP plus TF32 enabled (D-011 measured 1.59$\times$ speedup), \texttt{torch.compile} disabled on Windows (Triton unsupported). Per-run wall clock: ${\sim}36$ minutes for Flip and Flip-fixed; ${\sim}3$ hours for SMCG, BCD, tuned-SMCG (the controller checks add probe-forward overhead). Total compute for the 14 new sprint runs was ${\sim}34.5$ GPU-hours (\texttt{outputs/manifest\_runs.log}); the 5 existing seed-42 reference runs from earlier project phases account for additional compute not summed here.
+
+\textbf{Mid-epoch checkpointing} (Section~\ref{sec:audit}, Finding A4) was built specifically for this sprint: every 20 epochs, all training loops atomically write a checkpoint containing model, optimizer, scheduler, controller state, gate state, and full RNG (torch CPU/CUDA, numpy, Python). On laptop suspend, training pauses and resumes correctly --- one such resume occurred mid-sprint without data loss. The orchestrator (\texttt{run\_manifest.py}) skips runs with a final \texttt{student.pt} and auto-resumes runs with a \texttt{student.pt.ckpt} but no final, making the entire sprint idempotent against crashes.
+
+\section{Results}
+
+\subsection{Multi-Seed Tier-1: The Headline Doesn't Reproduce}
+\label{sec:tier1}
+
+\begin{table}[htbp]
+\caption{Tier-1 multi-seed results. mCA is the primary metric. CI = 95\% confidence interval (Student-$t$).}
+\label{tab:tier1}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{n} & \textbf{Clean (\%)} & \textbf{mCA (\%)} \\
+\midrule
+Vanilla KD     & 1 & 52.52 & 36.47 \\
+Static avg     & 1 & 53.55 & 37.52 \\
+BCD            & 3 & \textbf{54.23 $\pm$ 1.55} & 38.33 $\pm$ 1.72 \\
+SMCG           & 5 & 52.76 $\pm$ 1.25 & \textbf{38.54 $\pm$ 1.46} \\
+Flip           & 5 & 52.89 $\pm$ 0.92 & 37.92 $\pm$ 1.89 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{final_methods_bar.png}}
+\caption{Method-level mean clean top-1 (left) and mCA (right) with 95\% CI bars. $n$ labeled above each bar.}
+\label{fig:bar}
+\end{figure}
+
+\textbf{The ``Flip wins OOD'' claim is not statistically supported.} A paired $t$-test between Flip ($n{=}5$) and SMCG ($n{=}5$) on mCA gives $p{=}0.41$ (Wilcoxon $p{=}0.44$). The seed-42 Flip $-$ SMCG mCA gap of $+1.12$ pts (40.44 $-$ 39.32) was within plausible single-seed variance, and the multi-seed differential moves the \emph{other} direction --- Flip 37.92, SMCG 38.54, Flip is \emph{lower} by $0.62$ pts on average.
+
+\textbf{BCD has the strongest overall profile.} Best clean (paired-$t$ vs Flip $p{=}0.034$, significant at $\alpha{=}0.05$) and best-of-rest mCA at 38.33\% (paired-$t$ vs Flip $p{=}0.06$, marginal). The seed-42 BCD result that placed it third on mCA was a single-seed under-estimate.
+
+\textbf{Run-to-run noise is real.} Per-method mCA standard deviations are 0.69 (BCD, $n{=}3$), 1.18 (SMCG, $n{=}5$), and 1.52 (Flip, $n{=}5$). At the ${\sim}1$ pt advertised effect sizes from the pre-sprint single-seed table, multi-seed verification was essential. (CIs in Table~\ref{tab:tier1} are 95\% CI half-widths via Student-$t$, not standard deviations.)
+
+\subsection{Per-Seed Dispersion of the Headline}
+\label{sec:dispersion}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{strip_methods.png}}
+\caption{Per-seed dispersion. \textbf{Diamonds (red)} = the existing seed-42 reference. \textbf{Circles (black)} = new multi-seed runs from this sprint. The Flip diamond at ${\sim}40.4\%$ mCA visibly sits above the cluster of seeds 0--3.}
+\label{fig:strip}
+\end{figure}
+
+The seed-42 Flip mCA (40.44\%) sits about $1.66\sigma$ above the multi-seed Flip mean (37.92\%, SD 1.52; 95\% CI half-width 1.89), Figure~\ref{fig:strip}. It is not an outlier in any technical sense (no $z$-test rejection at standard $\alpha$), but it is the highest-variance run by a noticeable margin and was unfortunately the run that anchored the project's pre-sprint narrative. New seeds 0--3 produced 38.15, 37.44, 36.94, 36.63 --- a tight cluster about a full point below the seed-42 value. \textbf{This figure is the visual statement of why multi-seed verification was load-bearing.}
+
+\subsection{Tier-2 Audit-Fix Ablations}
+\label{sec:audit-fix}
+
+\begin{table}[htbp]
+\caption{Tier-2 audit-fix experiments.}
+\label{tab:tier2}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Experiment} & \textbf{n} & \textbf{Clean (\%)} & \textbf{mCA (\%)} \\
+\midrule
+SMCG default ($\alpha{=}0.2$)               & 5 & 52.76 & \textbf{38.54} \\
+Tuned SMCG ($\alpha{=}0.3$, offline grid)   & 2 & 54.30 & 37.24 \\
+Flip (CKA-triggered)                        & 5 & 52.89 & 37.92 \\
+Flip-fixed (epochs 80, 160, no CKA)         & 2 & 53.84 & 37.79 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\textbf{Tuning SMCG hurts OOD.} Pre-registration item~6 says the SMCG gate is tuned offline on a held-out IID split, but the project's previous results compared against an SMCG with $\alpha$ frozen at init --- a real audit gap. We searched $\alpha \in \{0.10, 0.20, 0.30, 0.40, 0.50\}$ on a held-out 5,000-image IID split with 5-epoch tuning runs; $\alpha{=}0.30$ won (cal\_top1${=}0.1892$ vs $0.1750$ at $\alpha{=}0.50$). Applying $\alpha{=}0.30$ at full 240 epochs gives clean ${=}54.30\%$ ($+1.54$ pts over default) but mCA ${=}37.24\%$ ($-1.30$ pts vs default). \textbf{This is informative, not artifactual:} tuning on clean accuracy as a proxy is the wrong target when corruption robustness is the metric of interest. The default $\alpha{=}0.2$ happens to land near the OOD-optimal point; honest tuning moves \emph{away} from it.
+
+\textbf{The CKA controller adds essentially nothing beyond regime flipping.} Flip (CKA-triggered, $n{=}5$, mCA 37.92) vs Flip-fixed (predetermined flips at epochs 80/160, no CKA, $n{=}2$, mCA 37.79) are within 0.13 mCA points; paired-$t$ $p{=}0.98$. The fixed-schedule variant has \emph{no} CKA computation, no controller, no probe-buffer overhead --- and produces an indistinguishable student. \textbf{This calls into question whether the project's ``CKA as controller trigger'' novelty claim does observable work.} The honest interpretation is that the regime-flipping idea (alternating which teacher dominates, with the other still active at 20\%) is the active ingredient, and the CKA-saturation controller is at best redundant with a fixed schedule on this benchmark.
+
+\subsection{Pairwise Statistical Tests}
+
+\begin{table}[htbp]
+\caption{Paired tests on mCA. Bold $p$-values are below $\alpha{=}0.05$.}
+\label{tab:paired}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{A vs B} & \textbf{n} & \textbf{mean(A$-$B)} & \textbf{$t$ p} & \textbf{Wilcoxon p} \\
+\midrule
+flip vs smcg            & 5 & $-0.62$ pts & 0.41 & 0.44 \\
+flip vs bcd             & 3 & $-0.83$ pts & 0.06 & 0.25 \\
+flip vs flip\_fixed     & 2 & $+0.01$ pts & 0.98 & 1.00 \\
+smcg vs bcd             & 3 & $+0.21$ pts & 0.41 & 0.50 \\
+smcg vs tuned\_smcg     & 2 & $+1.22$ pts & 0.10 & 0.50 \\
+bcd vs tuned\_smcg      & 2 & $+1.25$ pts & \textbf{0.007} & 0.50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+Effect sizes within multi-teacher methods are within 1 mCA point and almost none reach $\alpha{=}0.05$ significance. The exception is BCD vs tuned-SMCG ($p{=}0.007$), but $n{=}2$ paired tests are extremely sensitive to a coincidentally consistent direction, and the Wilcoxon equivalent does not reach significance. We treat that single significant $p$-value with caution.
+
+\subsection{Per-Corruption Breakdown}
+\label{sec:percorruption}
+
+\begin{figure*}[htbp]
+\centerline{\includegraphics[width=\textwidth]{corruption_heatmap.png}}
+\caption{Per-corruption mean accuracy (\%), averaged over all available seeds per method. Columns grouped by category (noise, blur, weather, digital).}
+\label{fig:heatmap}
+\end{figure*}
+
+Aggregate mCA hides a richer per-corruption story. Across 19 corruption types, methods diverge most on \textbf{glass blur} ($\sigma{=}2.83$ pts across methods), \textbf{pixelate} (1.83 pts), and the four \textbf{noise} corruptions (gaussian, shot, impulse, speckle, ${\sim}1.6$ pts each). They diverge least on weather corruptions (snow, frost, brightness --- all $<0.7$ pts std).
+
+\textbf{Three method-specific patterns emerge:}
+\begin{itemize}
+    \item \textbf{SMCG dominates noise corruptions.} Best on gaussian noise (29.10\%), shot (33.53\%), impulse (26.05\%), speckle (33.47\%), and glass blur (38.71\%). Beats Flip and BCD by 1.5--4 pts on these. Hypothesis: continuous gating's both-teachers-always-active arrangement averages teacher disagreement at noisy inputs, which is exactly when smoothing helps.
+    \item \textbf{BCD dominates structured-distortion corruptions.} Best on snow, frost, fog, brightness, contrast, jpeg, pixelate. Hard switching produces a more confident student that handles inputs that look ``structurally clean but distorted'' better.
+    \item \textbf{Flip leads on only one corruption.} Flip is the column-leader only on zoom blur (41.05\% vs SMCG 41.02\%, a marginal 0.03-pt lead) and is otherwise near-mid on every corruption. This corresponds to its mid-rank mean mCA but explains the pattern: rather than excelling on a subset, Flip's regime-switching produces a student that is a generalist of generalists, never specializing.
+\end{itemize}
+
+This breakdown is more informative than the single mCA number and would be useful for downstream decisions: if your edge target faces predominantly noisy inputs, SMCG; if it faces weather/digital corruptions, BCD; Flip is only attractive if you don't know your deployment distribution.
+
+\subsection{Statistical Power Note}
+\label{sec:power}
+Using the standard paired-test power formula
+\begin{equation}
+n_\text{req} \approx \big(z_{\alpha/2} + z_\beta\big)^2 \cdot (\sigma_\Delta/d)^2
+\end{equation}
+with $z_{0.025}{=}1.96$, $z_{0.8}{=}0.84$, and observed paired-difference standard deviation $\sigma_\Delta \approx 1.5$ pts: at $n{=}5$ paired seeds the minimum detectable effect at $\alpha{=}0.05$, $\beta{=}0.8$ is $d \approx z_{\alpha/2}\sqrt{2\sigma_\Delta^2/n} \approx \mathbf{1.9}$~mCA~pts. To reliably detect a $d{=}1$~pt effect requires $n_\text{req} \approx (2.8)^2 \cdot 2.25 \approx \mathbf{18}$~seeds.
+
+The non-significance of inter-method differences in Tier-1 should therefore be read as ``no detectable effect \emph{at this sample size},'' not ``no effect exists.'' A real 1-pt effect could exist between, say, BCD and SMCG and would require ${\sim}3{-}4\times$ more compute to confirm. The project's reported negative finding is robust at the practical $n{=}5$ budget but does not rule out small advantages at infinite compute.
+
+\subsection{Training Dynamics (Visualized)}
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{loss_curves.png}}
+\caption{Loss components for Flip seed 0 over 240 epochs. KD-generalist and KD-specialist losses inversely couple at every regime flip --- the alternating dominance pattern is visible through the run.}
+\label{fig:loss}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{cka_dynamics.png}}
+\caption{Linear CKA between student and each teacher, computed every 200 steps on the fixed probe buffer. Red lines mark mode transitions. CKA against the dominant teacher rises rapidly post-transition then plateaus, triggering the next switch --- the controller's intended behavior. 84 transitions over 240 epochs.}
+\label{fig:cka}
+\end{figure}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{gate_alpha.png}}
+\caption{Effective specialist weight $\alpha_s$ over training. The $0.2 \leftrightarrow 0.8$ step pattern is the hallmark of regime-gated soft switching.}
+\label{fig:alpha}
+\end{figure}
+
+Figures~\ref{fig:loss}--\ref{fig:alpha} show one Flip run (seed 0) as a representative example. Equivalent figures exist for every method $\times$ seed at \texttt{outputs/\_sprint/<method>/<seed>/figs/}. These figures are useful for sanity-checking that the controller fired (it did), that loss components inversely coupled at transitions (they did), and that the CKA signal was actually plateauing at trigger time rather than firing on noise (it was --- visible as the post-transition CKA inflection points).
+
+\section{Edge Deployment}
+\label{sec:edge}
+
+The project name foregrounds \emph{TinyML}; the report should close that loop with concrete edge metrics. We export the BCD seed-0 student (the multi-seed BCD with the best clean+OOD trade-off: clean${=}53.85\%$, mCA${=}39.13\%$) to ONNX, apply pre-registered post-training int8 quantization, and benchmark on Windows-CPU.
+
+\subsection{Static Profile}
+
+\begin{table}[htbp]
+\caption{Edge static profile.}
+\label{tab:edge_static}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Parameters (total = trainable) & 1{,}119{,}372 \\
+MACs per forward pass          & 1{,}571{,}600 \\
+ONNX fp32 size                 & 4.49 MB \\
+ONNX int8 size (PTQ dynamic)   & \textbf{1.28 MB} \\
+Compression ratio              & \textbf{3.51$\times$} \\
+ONNX$\leftrightarrow$PyTorch parity (max abs diff) & 6.79$\times 10^{-6}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+The int8 binary lands well inside typical microcontroller flash limits (Cortex-M7 class: 1--2 MB; Cortex-A class: unconstrained at this size). At 1.57M MACs per inference this is genuinely TinyML-scale.
+
+\subsection{Latency on CPU}
+
+\begin{table}[htbp]
+\caption{ONNX Runtime CPU latency (ms), 200 calls, x86 laptop CPU.}
+\label{tab:edge_lat}
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{bs1 mean} & \textbf{bs1 p95} & \textbf{bs8 mean} & \textbf{bs8 p95} \\
+\midrule
+fp32 ONNX & 0.64 & 0.76 & 1.23 & 1.56 \\
+int8 ONNX & 1.72 & 1.97 & 12.47 & 14.18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+The fp32 ONNX is faster than int8 on x86 because fp32 hits the BLAS-vectorized fast path while int8 dynamic quantization on small mobile-architecture models doesn't yet have a tuned execution provider in onnxruntime-cpu. This is documented in the script comments. \textbf{On actual ARM Cortex-A} (with QNN/XNNPACK execution provider), int8 typically wins by 2--3$\times$ over fp32. The size benefit (3.51$\times$ compression) is the operationally important number for edge deployment regardless.
+
+\subsection{Quantization Fidelity}
+Dynamic-PTQ int8 vs fp32 top-1 agreement on a 128-image reference batch is \textbf{35.94\%}, lower than expected. The fp32 model's clean top-1 is 53.85\%, so int8 introduces meaningful per-sample disagreement. This is a known limitation of dynamic quantization on small architectures with squeeze-excitation blocks (MobileNetV3 has many SE branches where dynamic per-tensor scales don't align well across the multiplicative path). We report this honestly per pre-registration. \textbf{Static quantization with calibration} (using a held-out 1000-image set) is the next step and is expected to recover most of the lost agreement; listed as future work.
+
+\section{Critical Re-Examination}
+\label{sec:audit}
+
+This section is the audit-driven reflection that makes this report a project report rather than a methods paper. We address each of the eight pre-registered audit findings explicitly.
+
+\subsection{Audit Findings and Resolutions}
+\begin{table*}[htbp]
+\caption{Audit findings and their resolution in this sprint.}
+\label{tab:audit}
+\begin{center}
+\begin{tabular}{p{0.4cm}p{6cm}p{9cm}}
+\toprule
+\textbf{ID} & \textbf{Finding} & \textbf{Resolution} \\
+\midrule
+A1 & Single-seed Flip headline (40.44\% mCA) & \textbf{Closed by experiment.} Multi-seed $n{=}5$ shows mean 37.92\% $\pm$ 1.89; not significantly above SMCG ($p{=}0.41$); marginal loss to BCD ($p{=}0.06$). \\
+A2 & Un-tuned SMCG (gate frozen at $\alpha{=}0.2$ instead of held-out tuned) & \textbf{Closed by experiment.} Tuned $\alpha{=}0.3$, mCA dropped 1.3 pts. Default was near-OOD-optimal; tuning on clean-accuracy proxy moved away from it. \\
+A3 & Missing fixed-schedule ablation isolating CKA controller value & \textbf{Closed by experiment.} Fixed-schedule Flip matches CKA-triggered Flip within 0.13 mCA ($p{=}0.98$ at $n{=}2$). The CKA controller is statistically redundant with a fixed schedule. \\
+A4 & No mid-epoch checkpointing & \textbf{Closed by infrastructure.} Atomic save with full RNG/optimizer/scheduler/controller/gate state, wired into all 5 training loops + drivers. Used in production during smcg-s2 laptop suspend. \\
+A5 & No paired statistical tests & \textbf{Closed by tooling.} \texttt{scripts/compare\_runs.py} and \texttt{scripts/final\_report\_tables.py} produce paired $t$ + Wilcoxon per method pair on clean and mCA. \\
+A6 & Weak teachers ($T_g$ at 63.15\%) & \textbf{Acknowledged.} ResNet-50 with timm ImageNet stem is suboptimal at 32$\times$32; CIFAR-adapted stem reaches ${\sim}78\%$. All methods share teachers, so rankings unaffected; absolute numbers shift. \\
+A7 & Single dataset (no ImageNet-100/Tiny-ImageNet) & \textbf{Acknowledged.} Generalization claim is correspondingly narrow. \\
+A8 & No reproductions of recent multi-teacher KD baselines (AMTML-KD, BOMD, MTKD-RL, TA) & \textbf{Acknowledged.} Internal comparison only. Reviewer-style external comparators deferred. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table*}
+
+\subsection{Methodological Reflection}
+Two non-obvious lessons fall out of this sprint's design.
+
+\textbf{1) Multi-seed verification caught a failed reproduction.} If the project had submitted with the pre-sprint single-seed table, it would have rested on a 40.44\% mCA finding that does not reproduce at $n{=}5$. The pre-registered statistical protocol (5 seeds, paired $t$ + Wilcoxon) was specifically chosen to surface this kind of false positive --- and it did. The fact that a project's headline claim collapsed under its own pre-registered protocol is, in a real sense, the strongest validation of the protocol. \textbf{Multi-seed verification was load-bearing.}
+
+\textbf{2) The ``ablation that found nothing'' found something important.} The fixed-schedule Flip ablation was meant to isolate the CKA controller's contribution. The result --- that fixed-schedule and CKA-triggered Flip are statistically indistinguishable --- closes the door on a novelty claim. Reported honestly, it tells the reader that the regime-flipping idea (the part inherited from BCD's mode state machine) was carrying the work, not the controller (the part the project framed as novel). This is a more useful contribution than confirming a difference would have been; ``negative results'' that are this clean are rare and worth preserving.
+
+\textbf{3) Auditing-with-LLM as a complementary process.} This sprint additionally used an automated LLM-driven audit (Codex) on the report draft. The audit pass surfaced lookups that a human author would otherwise miss --- e.g., consistency between cited numbers in the abstract and the body, spec-vs-implementation drift in the orchestrator manifest, and specific claims that needed inline references. We treat this as one component of the broader ``sanity-check'' workflow rather than a substitute for human judgment.
+
+\section{Limitations}
+\begin{itemize}
+    \item \textbf{Teacher quality.} ResNet-50 timm-stem on 32$\times$32 CIFAR-100 is a weak baseline. Re-training with CIFAR-adapted stem is the highest-priority follow-up.
+    \item \textbf{Single dataset.} Only CIFAR-100 / CIFAR-100-C; no ImageNet-100 or Tiny-ImageNet.
+    \item \textbf{No external baselines.} Internal comparison among 5 methods only; AMTML-KD/BOMD/MTKD-RL/TA reproductions deferred.
+    \item \textbf{Tier-2 audit-fix experiments at $n{=}2$.} Useful directional signal but per-method standard deviations cannot be tightly estimated.
+    \item \textbf{V1 (mining-based) specialist not multi-seeded at 240 ep.} H4 supported only by 30-ep pilot.
+    \item \textbf{CKA on penultimate features only.} Per-layer CKA logged but not analyzed.
+    \item \textbf{Statistical power floor.} Sub-1.9-pt mCA effects not reliably detectable at $n{=}5$ paired (Section~\ref{sec:power}).
+    \item \textbf{Edge int8 fidelity.} Dynamic PTQ produces 35.94\% int8$\leftrightarrow$fp32 agreement; static-PTQ-with-calibration or QAT is the next step.
+\end{itemize}
+
+\section{Future Work}
+\begin{itemize}
+    \item Stronger teachers (CIFAR-adapted ResNet-50 stem, ResNet-56-CIFAR variants).
+    \item Cross-dataset evaluation: ImageNet-100, Tiny-ImageNet, plus their corruption suites.
+    \item Reproduce 2--3 recent multi-teacher KD baselines for an external comparator set.
+    \item Re-run Tier-2 ablations at $n{=}5$ seeds.
+    \item Multi-seed V1 at 240 epochs to test H4 properly.
+    \item Static-PTQ-with-calibration on the best student to recover int8 fidelity. Optionally explore QAT.
+    \item ARM Cortex-A latency benchmarks on Raspberry Pi 5 to replace the x86-CPU proxy numbers.
+    \item Formalize the ``fixed-schedule ${\approx}$ CKA-triggered'' finding into an ablation paper: is it the curriculum effect of stage transitions, independent of \emph{when} they happen?
+\end{itemize}
+
+\section{Conclusion}
+The sprint's headline finding is honest and somewhat counterintuitive: the project's pre-registered novelty claim --- that CKA-saturation-triggered switching beats smooth gating on OOD robustness --- is \textbf{not supported when the protocol is multi-seed}. Flip's seed-42 mCA of 40.44\% was a high-variance draw from a distribution centered ${\sim}2$ pts lower with ${\sim}1.9$~pt~CI. At $n{=}5$, Flip is statistically indistinguishable from SMCG and slightly below BCD. The CKA controller itself is empirically redundant with a fixed flip schedule on this benchmark. Tuning the SMCG gate on a clean-accuracy proxy \emph{worsens} OOD performance.
+
+The project's most defensible contribution is therefore methodological rather than algorithmic: a fully-instrumented, mid-run-resumable, multi-seed pipeline for fair comparison of multi-teacher KD strategies on a TinyML-scale student, complete with a pre-registered statistical protocol that did the job it was designed to do --- caught a single-seed false positive before it became a final claim. The training, evaluation, charting, edge-export, and aggregation code is reusable for cross-dataset and cross-teacher follow-ups.
+
+\textbf{BCD (hard switch + CKA trigger) is the most promising method by the multi-seed numbers} --- best clean accuracy (significant vs Flip), statistically tied with the other top multi-teacher methods on mCA at this sample size, strong per-corruption profile on structured distortions --- and would be the natural method to take into a follow-up paper. The exported BCD student (1.28~MB int8, 1.57M MACs) is the deployable artifact of this report.
+
+\section*{Acknowledgment}
+Prepared for the MBZUAI TinyML course. We thank the course staff for HPC access during Phases 01--02.
+
+\begin{thebibliography}{99}
+\bibitem{hinton2015} G. Hinton, O. Vinyals, and J. Dean, ``Distilling the knowledge in a neural network,'' \emph{NIPS Deep Learning Workshop}, 2015. \url{https://arxiv.org/abs/1503.02531}
+\bibitem{kornblith2019cka} S. Kornblith, M. Norouzi, H. Lee, and G. Hinton, ``Similarity of neural network representations revisited,'' \emph{ICML}, 2019. \url{https://arxiv.org/abs/1905.00414}
+\bibitem{wang2024cka} Y. Wang et~al., ``Rethinking centered kernel alignment in knowledge distillation,'' \emph{IJCAI}, 2024.
+\bibitem{liu2020amtml} Y. Liu, K. Zhang, J. Li, S. Liu, and J. Tang, ``Adaptive multi-teacher multi-level knowledge distillation,'' \emph{Neurocomputing}, 2020. \url{https://arxiv.org/abs/2103.04062}
+\bibitem{gong2024bomd} Q. Gong and Z. Wen, ``BOMD: Bi-level optimization for multi-teacher distillation,'' \emph{Electronics}, vol.~13, no.~16, 2024.
+\bibitem{yang2025mtkdrl} K. Yang et~al., ``MTKD-RL: Multi-teacher knowledge distillation via reinforcement learning,'' \emph{arXiv}, 2025. \url{https://arxiv.org/abs/2502.18510}
+\bibitem{shen2022fkd} Z. Shen and E. Xing, ``A fast knowledge distillation framework for visual recognition,'' \emph{ECCV}, 2022. \url{https://arxiv.org/abs/2112.01528}
+\bibitem{hendrycks2019cc} D. Hendrycks and T. Dietterich, ``Benchmarking neural network robustness to common corruptions and perturbations,'' \emph{ICLR}, 2019. \url{https://arxiv.org/abs/1903.12261}
+\bibitem{zhang2025shiftkd} Y. Zhang et~al., ``ShiftKD: Knowledge distillation under distribution shift,'' \emph{Neural Networks}, 2025.
+\bibitem{zhou2024govern} Y. Zhou et~al., ``GOVERN: Group-wise dynamic teacher selection,'' \emph{EMNLP Industry}, 2024.
+\bibitem{sariyildiz2024unic} M. Sariyildiz et~al., ``UNIC: Universal classifiers via complementary teacher regulation,'' \emph{arXiv}, 2024. \url{https://arxiv.org/abs/2408.05088}
+\bibitem{timm} R. Wightman, ``PyTorch image models,'' \url{https://github.com/rwightman/pytorch-image-models}, 2019.
+\end{thebibliography}
+
+\appendices
+
+\section{Run Inventory}
+19 successful 240-epoch training runs (the multi-seed sprint produced 14 new runs; 5 existing seed-42 runs from earlier project phases are reused as the seed-42 reference for each method):
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Method} & \textbf{Seeds} & \textbf{n} \\
+\midrule
+Vanilla KD          & 42                  & 1 \\
+Static averaging    & 42                  & 1 \\
+BCD                 & 42, 0, 1            & 3 \\
+SMCG                & 42, 0, 1, 2, 3      & 5 \\
+Flip                & 42, 0, 1, 2, 3      & 5 \\
+Tuned SMCG ($\alpha{=}0.3$) & 0, 1            & 2 \\
+Fixed-schedule Flip & 0, 1                & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Per-run wall: 35--40 min (Flip and Flip-fixed), 3--4 h (SMCG, BCD, tuned SMCG); one anomalous 7.4 h smcg-s2 from a laptop suspend mid-training (training itself completed correctly via the checkpoint resume mechanism).
+
+\section{Pre-Registered Values}
+Frozen in \texttt{PROJECT.md}; the core scalar settings below were honored. Pre-registration items not fully met (e.g., ``5 seeds everywhere'' --- Vanilla and Static remain at $n{=}1$; external-baseline reproductions; full V1-specialist multi-seed) are documented in Limitations and the audit-finding table:
+\begin{itemize}
+    \item $\varepsilon_\text{sat} = 0.0068$ ($3\times$ CKA noise-floor std)
+    \item $\tau_\text{KD}{=}4.0$, $\tau_\text{ctrl}{=}1.0$, $\tau_\text{eval}$ fit per teacher
+    \item 240-ep cosine schedule, batch 128, SGD + momentum, label smoothing 0.1
+    \item Probe buffer: 4096 class-stratified images, deterministic indices
+    \item 5 seeds where compute permitted; paired $t$ + Wilcoxon
+    \item PTQ-only edge export
+\end{itemize}
+
+\section{Reproducibility}
+\textbf{Code and data:} \url{https://github.com/HamdanKAlmehairbi/MultiTeacherKD} (main branch).
+
+The full pipeline is idempotent; re-running picks up from any partial state:
+\begin{verbatim}
+git clone https://github.com/HamdanKAlmehairbi/MultiTeacherKD
+cd MultiTeacherKD
+pip install -e ".[dev]"
+bash scripts/run_sprint.sh
+python scripts/final_report_tables.py
+\end{verbatim}
+
+\textbf{Code sources:} \texttt{scripts/run\_manifest.py} (orchestrator), \texttt{src/training/checkpoint.py} (atomic save), \texttt{src/training/train\_\{bcd,flip,smcg\}.py} (modified inner loops with \texttt{start\_epoch}, \texttt{ckpt\_path}, \texttt{checkpoint\_every\_epochs}), \texttt{scripts/train\_*.py} (Hydra drivers with \texttt{+resume\_from} override), \texttt{scripts/compare\_runs.py}, \texttt{scripts/strip\_plot.py}, \texttt{scripts/corruption\_heatmap.py}, \texttt{scripts/tune\_smcg\_gate.py}, \texttt{scripts/train\_flip\_fixed.py}, \texttt{scripts/export\_onnx.py}, \texttt{scripts/profile\_model.py}, \texttt{scripts/benchmark\_edge.py}.
+
+\textbf{Result artifacts (every claim in the report can be cross-checked against these files):}
+\begin{itemize}
+    \item \texttt{outputs/\_report/final\_summary.csv} --- per-method mean ± CI
+    \item \texttt{outputs/\_report/final\_metrics.csv} --- per-run rows
+    \item \texttt{outputs/\_report/final\_paired.csv} --- pairwise paired-$t$ + Wilcoxon
+    \item \texttt{outputs/\_report/corruption\_table.csv} --- per-corruption breakdown
+    \item \texttt{outputs/\_report/\{strip\_methods, corruption\_heatmap, final\_methods\_bar\}.png} --- main figures
+    \item \texttt{outputs/edge/s0/\{profile, benchmark, export\}.json} --- edge metrics
+    \item \texttt{outputs/manifest\_runs.log} --- per-run wall-clock timings
+    \item \texttt{outputs/sprint\_master.log} --- pipeline phase log
+    \item \texttt{outputs/\_smcg\_tune/tune.jsonl} --- SMCG offline gate tuning trace
+\end{itemize}
+
+\textbf{Note on legacy documents.} The repository's pre-sprint design documents \texttt{PROJECT.md} and \texttt{CONTEXT.md} reflect the original (single-seed) framing in which Flip was the headline OOD winner; this report supersedes those documents on every quantitative claim. They are retained as the pre-registration record.
+
+\end{document}

@@ -1,0 +1,2050 @@
+[2026-05-03 04:10:46] ===== SPRINT START =====
+[2026-05-03 04:10:46] ===== SPRINT START =====
+[2026-05-03 04:10:46] Working directory: /c/Users/Hamda/OneDrive/Documents/4 - TinyML
+[2026-05-03 04:10:46] Working directory: /c/Users/Hamda/OneDrive/Documents/4 - TinyML
+[2026-05-03 04:10:46] Phase 1: Tier-1 manifest
+[2026-05-03 04:10:46] Phase 1: Tier-1 manifest
+[run] output_dir=outputs\_sprint\flip\s0 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5232
+[run] saved outputs\_sprint\flip\s0\student.pt; transitions=81
+[run] output_dir=outputs\_sprint\flip\s0 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5232
+[run] saved outputs\_sprint\flip\s0\student.pt; transitions=81
+[run] output_dir=outputs\_sprint\flip\s1 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5281
+[run] saved outputs\_sprint\flip\s1\student.pt; transitions=84
+[run] output_dir=outputs\_sprint\flip\s1 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5281
+[run] saved outputs\_sprint\flip\s1\student.pt; transitions=84
+[run] output_dir=outputs\_sprint\flip\s2 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 2
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s2
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5410
+[run] saved outputs\_sprint\flip\s2\student.pt; transitions=83
+[run] output_dir=outputs\_sprint\flip\s2 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 2
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s2
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5410
+[run] saved outputs\_sprint\flip\s2\student.pt; transitions=83
+[run] output_dir=outputs\_sprint\flip\s3 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 3
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s3
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5301
+[run] saved outputs\_sprint\flip\s3\student.pt; transitions=84
+[run] output_dir=outputs\_sprint\flip\s3 device=cuda method=flip amp=bf16
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 3
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip/s3
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5301
+[run] saved outputs\_sprint\flip\s3\student.pt; transitions=84
+[run] output_dir=outputs\_sprint\smcg\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5703
+[run] saved outputs\_sprint\smcg\s0\student.pt
+[run] output_dir=outputs\_sprint\smcg\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5703
+[run] saved outputs\_sprint\smcg\s0\student.pt
+[run] output_dir=outputs\_sprint\smcg\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6250
+[run] saved outputs\_sprint\smcg\s1\student.pt
+[run] output_dir=outputs\_sprint\smcg\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6250
+[run] saved outputs\_sprint\smcg\s1\student.pt
+[run] output_dir=outputs\_sprint\smcg\s2 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 2
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s2
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5781
+[run] saved outputs\_sprint\smcg\s2\student.pt
+[run] output_dir=outputs\_sprint\smcg\s2 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 2
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s2
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5781
+[run] saved outputs\_sprint\smcg\s2\student.pt
+[run] output_dir=outputs\_sprint\smcg\s3 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 3
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s3
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5625
+[run] saved outputs\_sprint\smcg\s3\student.pt
+[run] output_dir=outputs\_sprint\smcg\s3 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 3
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/smcg/s3
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5625
+[run] saved outputs\_sprint\smcg\s3\student.pt
+[run] output_dir=outputs\_sprint\bcd\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  tau_eval: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/bcd/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5781
+[run] saved outputs\_sprint\bcd\s0\student.pt; transitions=84 shadow=1
+[run] output_dir=outputs\_sprint\bcd\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  tau_eval: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/bcd/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.5781
+[run] saved outputs\_sprint\bcd\s0\student.pt; transitions=84 shadow=1
+[run] output_dir=outputs\_sprint\bcd\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  tau_eval: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/bcd/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6250
+[run] saved outputs\_sprint\bcd\s1\student.pt; transitions=84 shadow=1
+[run] output_dir=outputs\_sprint\bcd\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  tau_eval: 1.0
+controller:
+  check_interval_K: 200
+  eps_sat: 0.0068
+  u_hi: 0.45
+  p_lo: 0.005
+  D_min_g: 2.0
+  D_min_s: 2.0
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/bcd/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6250
+[run] saved outputs\_sprint\bcd\s1\student.pt; transitions=84 shadow=1
+[2026-05-04 05:53:44] Phase 2: SMCG offline tuning
+[2026-05-04 05:53:44] Phase 2: SMCG offline tuning
+[tune] alpha=0.1 cal_top1=0.1726
+[tune] alpha=0.2 cal_top1=0.1802
+[tune] alpha=0.3 cal_top1=0.1892
+[tune] alpha=0.4 cal_top1=0.1836
+[tune] alpha=0.5 cal_top1=0.1750
+[tune] BEST alpha=0.3 cal_top1=0.1892 -> outputs\_smcg_tune/gate_init.pt
+[tune] alpha=0.1 cal_top1=0.1726
+[tune] alpha=0.2 cal_top1=0.1802
+[tune] alpha=0.3 cal_top1=0.1892
+[tune] alpha=0.4 cal_top1=0.1836
+[tune] alpha=0.5 cal_top1=0.1750
+[tune] BEST alpha=0.3 cal_top1=0.1892 -> outputs\_smcg_tune/gate_init.pt
+[2026-05-04 06:00:45] Tuned alpha = 0.3
+[2026-05-04 06:00:45] Tuned alpha = 0.3
+[2026-05-04 06:00:45] Phase 3: Patch Tier-2 manifest
+[2026-05-04 06:00:45] Phase 3: Patch Tier-2 manifest
+patched manifest
+patched manifest
+[2026-05-04 06:00:45] Phase 4: Tier-2 manifest
+[2026-05-04 06:00:45] Phase 4: Tier-2 manifest
+[run] output_dir=outputs\_sprint\tuned_smcg\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  init_alpha: 0.3
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/tuned_smcg/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6328
+[run] saved outputs\_sprint\tuned_smcg\s0\student.pt
+[run] output_dir=outputs\_sprint\tuned_smcg\s0 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  init_alpha: 0.3
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/tuned_smcg/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6328
+[run] saved outputs\_sprint\tuned_smcg\s0\student.pt
+[run] output_dir=outputs\_sprint\tuned_smcg\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  init_alpha: 0.3
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/tuned_smcg/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6328
+[run] saved outputs\_sprint\tuned_smcg\s1\student.pt
+[run] output_dir=outputs\_sprint\tuned_smcg\s1 device=cuda amp=bf16 compile=False
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+  init_alpha: 0.3
+controller:
+  check_interval_K: 200
+  ema_beta: 0.9
+  tau_ctrl: 1.0
+  gate_lr_scale: 0.1
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/tuned_smcg/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] single-batch top1=0.6328
+[run] saved outputs\_sprint\tuned_smcg\s1\student.pt
+Could not override 'probe_g'.
+To append to your config use +probe_g=cache/Tg/probe.pt
+Key 'probe_g' is not in struct
+    full_key: probe_g
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+Could not override 'probe_g'.
+To append to your config use +probe_g=cache/Tg/probe.pt
+Key 'probe_g' is not in struct
+    full_key: probe_g
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+Could not override 'probe_g'.
+To append to your config use +probe_g=cache/Tg/probe.pt
+Key 'probe_g' is not in struct
+    full_key: probe_g
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+Could not override 'probe_g'.
+To append to your config use +probe_g=cache/Tg/probe.pt
+Key 'probe_g' is not in struct
+    full_key: probe_g
+    object_type=dict
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+[2026-05-04 12:06:35] Phase 5: OOD eval
+[2026-05-04 12:06:35] Phase 5: OOD eval
+[2026-05-04 12:06:35]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/bcd/s0
+[2026-05-04 12:06:35]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/bcd/s0
+[eval] clean top1=0.5385
+[eval] gaussian_noise       mean=0.2976
+[eval] shot_noise           mean=0.3446
+[eval] impulse_noise        mean=0.2558
+[eval] defocus_blur         mean=0.4374
+[eval] glass_blur           mean=0.3544
+[eval] motion_blur          mean=0.4091
+[eval] zoom_blur            mean=0.4126
+[eval] snow                 mean=0.4079
+[eval] frost                mean=0.3812
+[eval] fog                  mean=0.3610
+[eval] brightness           mean=0.4919
+[eval] contrast             mean=0.2760
+[eval] elastic_transform    mean=0.4552
+[eval] pixelate             mean=0.4992
+[eval] jpeg_compression     mean=0.4870
+[eval] speckle_noise        mean=0.3433
+[eval] gaussian_blur        mean=0.3974
+[eval] spatter              mean=0.4411
+[eval] saturate             mean=0.3821
+[eval] clean=0.5385  mCA=0.3913052631578947  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0/ood_eval.json
+[eval] clean top1=0.5385
+[eval] gaussian_noise       mean=0.2976
+[eval] shot_noise           mean=0.3446
+[eval] impulse_noise        mean=0.2558
+[eval] defocus_blur         mean=0.4374
+[eval] glass_blur           mean=0.3544
+[eval] motion_blur          mean=0.4091
+[eval] zoom_blur            mean=0.4126
+[eval] snow                 mean=0.4079
+[eval] frost                mean=0.3812
+[eval] fog                  mean=0.3610
+[eval] brightness           mean=0.4919
+[eval] contrast             mean=0.2760
+[eval] elastic_transform    mean=0.4552
+[eval] pixelate             mean=0.4992
+[eval] jpeg_compression     mean=0.4870
+[eval] speckle_noise        mean=0.3433
+[eval] gaussian_blur        mean=0.3974
+[eval] spatter              mean=0.4411
+[eval] saturate             mean=0.3821
+[eval] clean=0.5385  mCA=0.3913052631578947  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0/ood_eval.json
+[2026-05-04 12:08:32]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/bcd/s1
+[2026-05-04 12:08:32]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/bcd/s1
+[eval] clean top1=0.5389
+[eval] gaussian_noise       mean=0.2622
+[eval] shot_noise           mean=0.3010
+[eval] impulse_noise        mean=0.2552
+[eval] defocus_blur         mean=0.4337
+[eval] glass_blur           mean=0.3245
+[eval] motion_blur          mean=0.3969
+[eval] zoom_blur            mean=0.4074
+[eval] snow                 mean=0.3871
+[eval] frost                mean=0.3407
+[eval] fog                  mean=0.3605
+[eval] brightness           mean=0.4921
+[eval] contrast             mean=0.2705
+[eval] elastic_transform    mean=0.4579
+[eval] pixelate             mean=0.5033
+[eval] jpeg_compression     mean=0.4802
+[eval] speckle_noise        mean=0.3012
+[eval] gaussian_blur        mean=0.3864
+[eval] spatter              mean=0.4411
+[eval] saturate             mean=0.3888
+[eval] clean=0.5389  mCA=0.37845894736842106  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1/ood_eval.json
+[eval] clean top1=0.5389
+[eval] gaussian_noise       mean=0.2622
+[eval] shot_noise           mean=0.3010
+[eval] impulse_noise        mean=0.2552
+[eval] defocus_blur         mean=0.4337
+[eval] glass_blur           mean=0.3245
+[eval] motion_blur          mean=0.3969
+[eval] zoom_blur            mean=0.4074
+[eval] snow                 mean=0.3871
+[eval] frost                mean=0.3407
+[eval] fog                  mean=0.3605
+[eval] brightness           mean=0.4921
+[eval] contrast             mean=0.2705
+[eval] elastic_transform    mean=0.4579
+[eval] pixelate             mean=0.5033
+[eval] jpeg_compression     mean=0.4802
+[eval] speckle_noise        mean=0.3012
+[eval] gaussian_blur        mean=0.3864
+[eval] spatter              mean=0.4411
+[eval] saturate             mean=0.3888
+[eval] clean=0.5389  mCA=0.37845894736842106  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1/ood_eval.json
+[2026-05-04 12:10:30]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s0
+[2026-05-04 12:10:30]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s0
+[eval] clean top1=0.5225
+[eval] gaussian_noise       mean=0.2615
+[eval] shot_noise           mean=0.3062
+[eval] impulse_noise        mean=0.2522
+[eval] defocus_blur         mean=0.4426
+[eval] glass_blur           mean=0.3633
+[eval] motion_blur          mean=0.4099
+[eval] zoom_blur            mean=0.4206
+[eval] snow                 mean=0.3818
+[eval] frost                mean=0.3625
+[eval] fog                  mean=0.3333
+[eval] brightness           mean=0.4804
+[eval] contrast             mean=0.2633
+[eval] elastic_transform    mean=0.4570
+[eval] pixelate             mean=0.5098
+[eval] jpeg_compression     mean=0.4821
+[eval] speckle_noise        mean=0.3033
+[eval] gaussian_blur        mean=0.4105
+[eval] spatter              mean=0.4316
+[eval] saturate             mean=0.3759
+[eval] clean=0.5225  mCA=0.3814673684210526  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0/ood_eval.json
+[eval] clean top1=0.5225
+[eval] gaussian_noise       mean=0.2615
+[eval] shot_noise           mean=0.3062
+[eval] impulse_noise        mean=0.2522
+[eval] defocus_blur         mean=0.4426
+[eval] glass_blur           mean=0.3633
+[eval] motion_blur          mean=0.4099
+[eval] zoom_blur            mean=0.4206
+[eval] snow                 mean=0.3818
+[eval] frost                mean=0.3625
+[eval] fog                  mean=0.3333
+[eval] brightness           mean=0.4804
+[eval] contrast             mean=0.2633
+[eval] elastic_transform    mean=0.4570
+[eval] pixelate             mean=0.5098
+[eval] jpeg_compression     mean=0.4821
+[eval] speckle_noise        mean=0.3033
+[eval] gaussian_blur        mean=0.4105
+[eval] spatter              mean=0.4316
+[eval] saturate             mean=0.3759
+[eval] clean=0.5225  mCA=0.3814673684210526  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0/ood_eval.json
+[2026-05-04 12:12:27]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s1
+[2026-05-04 12:12:27]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s1
+[eval] clean top1=0.5291
+[eval] gaussian_noise       mean=0.2682
+[eval] shot_noise           mean=0.3103
+[eval] impulse_noise        mean=0.2345
+[eval] defocus_blur         mean=0.4354
+[eval] glass_blur           mean=0.3238
+[eval] motion_blur          mean=0.3980
+[eval] zoom_blur            mean=0.4110
+[eval] snow                 mean=0.3861
+[eval] frost                mean=0.3569
+[eval] fog                  mean=0.3426
+[eval] brightness           mean=0.4802
+[eval] contrast             mean=0.2705
+[eval] elastic_transform    mean=0.4540
+[eval] pixelate             mean=0.4823
+[eval] jpeg_compression     mean=0.4586
+[eval] speckle_noise        mean=0.3083
+[eval] gaussian_blur        mean=0.3978
+[eval] spatter              mean=0.4257
+[eval] saturate             mean=0.3685
+[eval] clean=0.5291  mCA=0.37435894736842107  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1/ood_eval.json
+[eval] clean top1=0.5291
+[eval] gaussian_noise       mean=0.2682
+[eval] shot_noise           mean=0.3103
+[eval] impulse_noise        mean=0.2345
+[eval] defocus_blur         mean=0.4354
+[eval] glass_blur           mean=0.3238
+[eval] motion_blur          mean=0.3980
+[eval] zoom_blur            mean=0.4110
+[eval] snow                 mean=0.3861
+[eval] frost                mean=0.3569
+[eval] fog                  mean=0.3426
+[eval] brightness           mean=0.4802
+[eval] contrast             mean=0.2705
+[eval] elastic_transform    mean=0.4540
+[eval] pixelate             mean=0.4823
+[eval] jpeg_compression     mean=0.4586
+[eval] speckle_noise        mean=0.3083
+[eval] gaussian_blur        mean=0.3978
+[eval] spatter              mean=0.4257
+[eval] saturate             mean=0.3685
+[eval] clean=0.5291  mCA=0.37435894736842107  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1/ood_eval.json
+[2026-05-04 12:14:25]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s2
+[2026-05-04 12:14:25]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s2
+[eval] clean top1=0.5405
+[eval] gaussian_noise       mean=0.2439
+[eval] shot_noise           mean=0.2917
+[eval] impulse_noise        mean=0.2325
+[eval] defocus_blur         mean=0.4265
+[eval] glass_blur           mean=0.2933
+[eval] motion_blur          mean=0.3906
+[eval] zoom_blur            mean=0.3939
+[eval] snow                 mean=0.3739
+[eval] frost                mean=0.3465
+[eval] fog                  mean=0.3563
+[eval] brightness           mean=0.4852
+[eval] contrast             mean=0.2658
+[eval] elastic_transform    mean=0.4530
+[eval] pixelate             mean=0.5034
+[eval] jpeg_compression     mean=0.4826
+[eval] speckle_noise        mean=0.2928
+[eval] gaussian_blur        mean=0.3812
+[eval] spatter              mean=0.4238
+[eval] saturate             mean=0.3808
+[eval] clean=0.5405  mCA=0.3693557894736842  saved outputs\ood_eval\s2/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2/ood_eval.json
+[eval] clean top1=0.5405
+[eval] gaussian_noise       mean=0.2439
+[eval] shot_noise           mean=0.2917
+[eval] impulse_noise        mean=0.2325
+[eval] defocus_blur         mean=0.4265
+[eval] glass_blur           mean=0.2933
+[eval] motion_blur          mean=0.3906
+[eval] zoom_blur            mean=0.3939
+[eval] snow                 mean=0.3739
+[eval] frost                mean=0.3465
+[eval] fog                  mean=0.3563
+[eval] brightness           mean=0.4852
+[eval] contrast             mean=0.2658
+[eval] elastic_transform    mean=0.4530
+[eval] pixelate             mean=0.5034
+[eval] jpeg_compression     mean=0.4826
+[eval] speckle_noise        mean=0.2928
+[eval] gaussian_blur        mean=0.3812
+[eval] spatter              mean=0.4238
+[eval] saturate             mean=0.3808
+[eval] clean=0.5405  mCA=0.3693557894736842  saved outputs\ood_eval\s2/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2/ood_eval.json
+[2026-05-04 12:16:23]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s3
+[2026-05-04 12:16:23]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip/s3
+[eval] clean top1=0.5298
+[eval] gaussian_noise       mean=0.2492
+[eval] shot_noise           mean=0.2876
+[eval] impulse_noise        mean=0.2565
+[eval] defocus_blur         mean=0.4170
+[eval] glass_blur           mean=0.2881
+[eval] motion_blur          mean=0.3923
+[eval] zoom_blur            mean=0.3934
+[eval] snow                 mean=0.3774
+[eval] frost                mean=0.3322
+[eval] fog                  mean=0.3471
+[eval] brightness           mean=0.4771
+[eval] contrast             mean=0.2623
+[eval] elastic_transform    mean=0.4433
+[eval] pixelate             mean=0.5112
+[eval] jpeg_compression     mean=0.4615
+[eval] speckle_noise        mean=0.2886
+[eval] gaussian_blur        mean=0.3736
+[eval] spatter              mean=0.4321
+[eval] saturate             mean=0.3699
+[eval] clean=0.5298  mCA=0.3663368421052632  saved outputs\ood_eval\s3/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3/ood_eval.json
+[eval] clean top1=0.5298
+[eval] gaussian_noise       mean=0.2492
+[eval] shot_noise           mean=0.2876
+[eval] impulse_noise        mean=0.2565
+[eval] defocus_blur         mean=0.4170
+[eval] glass_blur           mean=0.2881
+[eval] motion_blur          mean=0.3923
+[eval] zoom_blur            mean=0.3934
+[eval] snow                 mean=0.3774
+[eval] frost                mean=0.3322
+[eval] fog                  mean=0.3471
+[eval] brightness           mean=0.4771
+[eval] contrast             mean=0.2623
+[eval] elastic_transform    mean=0.4433
+[eval] pixelate             mean=0.5112
+[eval] jpeg_compression     mean=0.4615
+[eval] speckle_noise        mean=0.2886
+[eval] gaussian_blur        mean=0.3736
+[eval] spatter              mean=0.4321
+[eval] saturate             mean=0.3699
+[eval] clean=0.5298  mCA=0.3663368421052632  saved outputs\ood_eval\s3/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3/ood_eval.json
+[2026-05-04 12:18:21]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s0
+[2026-05-04 12:18:21]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s0
+[eval] clean top1=0.5225
+[eval] gaussian_noise       mean=0.3058
+[eval] shot_noise           mean=0.3509
+[eval] impulse_noise        mean=0.2791
+[eval] defocus_blur         mean=0.4394
+[eval] glass_blur           mean=0.4118
+[eval] motion_blur          mean=0.3893
+[eval] zoom_blur            mean=0.4163
+[eval] snow                 mean=0.4163
+[eval] frost                mean=0.3818
+[eval] fog                  mean=0.3317
+[eval] brightness           mean=0.4753
+[eval] contrast             mean=0.2578
+[eval] elastic_transform    mean=0.4517
+[eval] pixelate             mean=0.5037
+[eval] jpeg_compression     mean=0.4850
+[eval] speckle_noise        mean=0.3466
+[eval] gaussian_blur        mean=0.4027
+[eval] spatter              mean=0.4473
+[eval] saturate             mean=0.3717
+[eval] clean=0.5225  mCA=0.39285473684210526  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0/ood_eval.json
+[eval] clean top1=0.5225
+[eval] gaussian_noise       mean=0.3058
+[eval] shot_noise           mean=0.3509
+[eval] impulse_noise        mean=0.2791
+[eval] defocus_blur         mean=0.4394
+[eval] glass_blur           mean=0.4118
+[eval] motion_blur          mean=0.3893
+[eval] zoom_blur            mean=0.4163
+[eval] snow                 mean=0.4163
+[eval] frost                mean=0.3818
+[eval] fog                  mean=0.3317
+[eval] brightness           mean=0.4753
+[eval] contrast             mean=0.2578
+[eval] elastic_transform    mean=0.4517
+[eval] pixelate             mean=0.5037
+[eval] jpeg_compression     mean=0.4850
+[eval] speckle_noise        mean=0.3466
+[eval] gaussian_blur        mean=0.4027
+[eval] spatter              mean=0.4473
+[eval] saturate             mean=0.3717
+[eval] clean=0.5225  mCA=0.39285473684210526  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0/ood_eval.json
+[2026-05-04 12:20:18]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s1
+[2026-05-04 12:20:18]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s1
+[eval] clean top1=0.5255
+[eval] gaussian_noise       mean=0.2758
+[eval] shot_noise           mean=0.3178
+[eval] impulse_noise        mean=0.2432
+[eval] defocus_blur         mean=0.4211
+[eval] glass_blur           mean=0.3738
+[eval] motion_blur          mean=0.4053
+[eval] zoom_blur            mean=0.3992
+[eval] snow                 mean=0.3952
+[eval] frost                mean=0.3585
+[eval] fog                  mean=0.3372
+[eval] brightness           mean=0.4704
+[eval] contrast             mean=0.2623
+[eval] elastic_transform    mean=0.4460
+[eval] pixelate             mean=0.4873
+[eval] jpeg_compression     mean=0.4612
+[eval] speckle_noise        mean=0.3163
+[eval] gaussian_blur        mean=0.3836
+[eval] spatter              mean=0.4304
+[eval] saturate             mean=0.3663
+[eval] clean=0.5255  mCA=0.37636315789473684  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1/ood_eval.json
+[eval] clean top1=0.5255
+[eval] gaussian_noise       mean=0.2758
+[eval] shot_noise           mean=0.3178
+[eval] impulse_noise        mean=0.2432
+[eval] defocus_blur         mean=0.4211
+[eval] glass_blur           mean=0.3738
+[eval] motion_blur          mean=0.4053
+[eval] zoom_blur            mean=0.3992
+[eval] snow                 mean=0.3952
+[eval] frost                mean=0.3585
+[eval] fog                  mean=0.3372
+[eval] brightness           mean=0.4704
+[eval] contrast             mean=0.2623
+[eval] elastic_transform    mean=0.4460
+[eval] pixelate             mean=0.4873
+[eval] jpeg_compression     mean=0.4612
+[eval] speckle_noise        mean=0.3163
+[eval] gaussian_blur        mean=0.3836
+[eval] spatter              mean=0.4304
+[eval] saturate             mean=0.3663
+[eval] clean=0.5255  mCA=0.37636315789473684  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1/ood_eval.json
+[2026-05-04 12:22:16]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s2
+[2026-05-04 12:22:16]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s2
+[eval] clean top1=0.5453
+[eval] gaussian_noise       mean=0.2210
+[eval] shot_noise           mean=0.2727
+[eval] impulse_noise        mean=0.2396
+[eval] defocus_blur         mean=0.4307
+[eval] glass_blur           mean=0.2963
+[eval] motion_blur          mean=0.3949
+[eval] zoom_blur            mean=0.4002
+[eval] snow                 mean=0.3775
+[eval] frost                mean=0.3317
+[eval] fog                  mean=0.3571
+[eval] brightness           mean=0.4929
+[eval] contrast             mean=0.2744
+[eval] elastic_transform    mean=0.4483
+[eval] pixelate             mean=0.5027
+[eval] jpeg_compression     mean=0.4725
+[eval] speckle_noise        mean=0.2772
+[eval] gaussian_blur        mean=0.3834
+[eval] spatter              mean=0.4451
+[eval] saturate             mean=0.3949
+[eval] clean=0.5453  mCA=0.3691115789473684  saved outputs\ood_eval\s2/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2/ood_eval.json
+[eval] clean top1=0.5453
+[eval] gaussian_noise       mean=0.2210
+[eval] shot_noise           mean=0.2727
+[eval] impulse_noise        mean=0.2396
+[eval] defocus_blur         mean=0.4307
+[eval] glass_blur           mean=0.2963
+[eval] motion_blur          mean=0.3949
+[eval] zoom_blur            mean=0.4002
+[eval] snow                 mean=0.3775
+[eval] frost                mean=0.3317
+[eval] fog                  mean=0.3571
+[eval] brightness           mean=0.4929
+[eval] contrast             mean=0.2744
+[eval] elastic_transform    mean=0.4483
+[eval] pixelate             mean=0.5027
+[eval] jpeg_compression     mean=0.4725
+[eval] speckle_noise        mean=0.2772
+[eval] gaussian_blur        mean=0.3834
+[eval] spatter              mean=0.4451
+[eval] saturate             mean=0.3949
+[eval] clean=0.5453  mCA=0.3691115789473684  saved outputs\ood_eval\s2/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2/ood_eval.json
+[2026-05-04 12:24:15]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s3
+[2026-05-04 12:24:15]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/smcg/s3
+[eval] clean top1=0.5213
+[eval] gaussian_noise       mean=0.3352
+[eval] shot_noise           mean=0.3757
+[eval] impulse_noise        mean=0.2718
+[eval] defocus_blur         mean=0.4426
+[eval] glass_blur           mean=0.4338
+[eval] motion_blur          mean=0.3872
+[eval] zoom_blur            mean=0.4210
+[eval] snow                 mean=0.4146
+[eval] frost                mean=0.3981
+[eval] fog                  mean=0.3240
+[eval] brightness           mean=0.4683
+[eval] contrast             mean=0.2474
+[eval] elastic_transform    mean=0.4513
+[eval] pixelate             mean=0.4888
+[eval] jpeg_compression     mean=0.4775
+[eval] speckle_noise        mean=0.3734
+[eval] gaussian_blur        mean=0.4077
+[eval] spatter              mean=0.4379
+[eval] saturate             mean=0.3527
+[eval] clean=0.5213  mCA=0.3952052631578947  saved outputs\ood_eval\s3/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3/ood_eval.json
+[eval] clean top1=0.5213
+[eval] gaussian_noise       mean=0.3352
+[eval] shot_noise           mean=0.3757
+[eval] impulse_noise        mean=0.2718
+[eval] defocus_blur         mean=0.4426
+[eval] glass_blur           mean=0.4338
+[eval] motion_blur          mean=0.3872
+[eval] zoom_blur            mean=0.4210
+[eval] snow                 mean=0.4146
+[eval] frost                mean=0.3981
+[eval] fog                  mean=0.3240
+[eval] brightness           mean=0.4683
+[eval] contrast             mean=0.2474
+[eval] elastic_transform    mean=0.4513
+[eval] pixelate             mean=0.4888
+[eval] jpeg_compression     mean=0.4775
+[eval] speckle_noise        mean=0.3734
+[eval] gaussian_blur        mean=0.4077
+[eval] spatter              mean=0.4379
+[eval] saturate             mean=0.3527
+[eval] clean=0.5213  mCA=0.3952052631578947  saved outputs\ood_eval\s3/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3/ood_eval.json
+[2026-05-04 12:26:11]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/tuned_smcg/s0
+[2026-05-04 12:26:11]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/tuned_smcg/s0
+[eval] clean top1=0.5456
+[eval] gaussian_noise       mean=0.2710
+[eval] shot_noise           mean=0.3156
+[eval] impulse_noise        mean=0.2376
+[eval] defocus_blur         mean=0.4314
+[eval] glass_blur           mean=0.3226
+[eval] motion_blur          mean=0.4095
+[eval] zoom_blur            mean=0.4070
+[eval] snow                 mean=0.3932
+[eval] frost                mean=0.3474
+[eval] fog                  mean=0.3491
+[eval] brightness           mean=0.4904
+[eval] contrast             mean=0.2658
+[eval] elastic_transform    mean=0.4544
+[eval] pixelate             mean=0.5159
+[eval] jpeg_compression     mean=0.4603
+[eval] speckle_noise        mean=0.3162
+[eval] gaussian_blur        mean=0.3873
+[eval] spatter              mean=0.4320
+[eval] saturate             mean=0.3874
+[eval] clean=0.5456  mCA=0.37864526315789476  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0/ood_eval.json
+[eval] clean top1=0.5456
+[eval] gaussian_noise       mean=0.2710
+[eval] shot_noise           mean=0.3156
+[eval] impulse_noise        mean=0.2376
+[eval] defocus_blur         mean=0.4314
+[eval] glass_blur           mean=0.3226
+[eval] motion_blur          mean=0.4095
+[eval] zoom_blur            mean=0.4070
+[eval] snow                 mean=0.3932
+[eval] frost                mean=0.3474
+[eval] fog                  mean=0.3491
+[eval] brightness           mean=0.4904
+[eval] contrast             mean=0.2658
+[eval] elastic_transform    mean=0.4544
+[eval] pixelate             mean=0.5159
+[eval] jpeg_compression     mean=0.4603
+[eval] speckle_noise        mean=0.3162
+[eval] gaussian_blur        mean=0.3873
+[eval] spatter              mean=0.4320
+[eval] saturate             mean=0.3874
+[eval] clean=0.5456  mCA=0.37864526315789476  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0/ood_eval.json
+[2026-05-04 12:28:09]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/tuned_smcg/s1
+[2026-05-04 12:28:09]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/tuned_smcg/s1
+[eval] clean top1=0.5403
+[eval] gaussian_noise       mean=0.2331
+[eval] shot_noise           mean=0.2757
+[eval] impulse_noise        mean=0.2430
+[eval] defocus_blur         mean=0.4318
+[eval] glass_blur           mean=0.2818
+[eval] motion_blur          mean=0.3923
+[eval] zoom_blur            mean=0.4032
+[eval] snow                 mean=0.3679
+[eval] frost                mean=0.3261
+[eval] fog                  mean=0.3407
+[eval] brightness           mean=0.4881
+[eval] contrast             mean=0.2587
+[eval] elastic_transform    mean=0.4469
+[eval] pixelate             mean=0.4990
+[eval] jpeg_compression     mean=0.4811
+[eval] speckle_noise        mean=0.2753
+[eval] gaussian_blur        mean=0.3897
+[eval] spatter              mean=0.4340
+[eval] saturate             mean=0.3872
+[eval] clean=0.5403  mCA=0.36608842105263156  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1/ood_eval.json
+[eval] clean top1=0.5403
+[eval] gaussian_noise       mean=0.2331
+[eval] shot_noise           mean=0.2757
+[eval] impulse_noise        mean=0.2430
+[eval] defocus_blur         mean=0.4318
+[eval] glass_blur           mean=0.2818
+[eval] motion_blur          mean=0.3923
+[eval] zoom_blur            mean=0.4032
+[eval] snow                 mean=0.3679
+[eval] frost                mean=0.3261
+[eval] fog                  mean=0.3407
+[eval] brightness           mean=0.4881
+[eval] contrast             mean=0.2587
+[eval] elastic_transform    mean=0.4469
+[eval] pixelate             mean=0.4990
+[eval] jpeg_compression     mean=0.4811
+[eval] speckle_noise        mean=0.2753
+[eval] gaussian_blur        mean=0.3897
+[eval] spatter              mean=0.4340
+[eval] saturate             mean=0.3872
+[eval] clean=0.5403  mCA=0.36608842105263156  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1/ood_eval.json
+[2026-05-04 12:30:06] Phase 6: Per-run charts
+[2026-05-04 12:30:06] Phase 6: Per-run charts
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1\figs
+[2026-05-04 12:30:26] Phase 7: Aggregate Tier-1
+[2026-05-04 12:30:26] Phase 7: Aggregate Tier-1
+[charts] wrote outputs/_report/cmp_methods_t1.png
+[csv] outputs/_report/tier1_metrics.csv outputs/_report/tier1_summary.csv outputs/_report/tier1_paired.csv
+[charts] wrote outputs/_report/cmp_methods_t1.png
+[csv] outputs/_report/tier1_metrics.csv outputs/_report/tier1_summary.csv outputs/_report/tier1_paired.csv
+[2026-05-04 12:30:31] Phase 8: Aggregate Tier-2
+[2026-05-04 12:30:31] Phase 8: Aggregate Tier-2
+[charts] wrote outputs/_report/cmp_methods_t2.png
+[csv] outputs/_report/tier2_metrics.csv outputs/_report/tier2_summary.csv outputs/_report/tier2_paired.csv
+[charts] wrote outputs/_report/cmp_methods_t2.png
+[csv] outputs/_report/tier2_metrics.csv outputs/_report/tier2_summary.csv outputs/_report/tier2_paired.csv
+[2026-05-04 12:30:34] ===== SPRINT DONE =====
+[2026-05-04 12:30:34] ===== SPRINT DONE =====
+[2026-05-04 14:51:28] ===== SPRINT START =====
+[2026-05-04 14:51:28] ===== SPRINT START =====
+[2026-05-04 14:51:28] Working directory: /c/Users/Hamda/OneDrive/Documents/4 - TinyML
+[2026-05-04 14:51:28] Working directory: /c/Users/Hamda/OneDrive/Documents/4 - TinyML
+[2026-05-04 14:51:28] Phase 1: Tier-1 manifest
+[2026-05-04 14:51:28] Phase 1: Tier-1 manifest
+[2026-05-04 14:51:28] Phase 2: SMCG offline tuning
+[2026-05-04 14:51:28] Phase 2: SMCG offline tuning
+[2026-05-04 14:51:28] SMCG tuner output already exists, skipping
+[2026-05-04 14:51:28] SMCG tuner output already exists, skipping
+[2026-05-04 14:51:28] Tuned alpha = 0.3
+[2026-05-04 14:51:28] Tuned alpha = 0.3
+[2026-05-04 14:51:28] Phase 3: Patch Tier-2 manifest
+[2026-05-04 14:51:28] Phase 3: Patch Tier-2 manifest
+patched manifest
+patched manifest
+[2026-05-04 14:51:28] Phase 4: Tier-2 manifest
+[2026-05-04 14:51:28] Phase 4: Tier-2 manifest
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+flip_epochs:
+- 80
+- 160
+base_alpha_s: 0.2
+initial_mode: G
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip_fixed/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5399
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 0
+device: cuda
+flip_epochs:
+- 80
+- 160
+base_alpha_s: 0.2
+initial_mode: G
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip_fixed/s0
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5399
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+flip_epochs:
+- 80
+- 160
+base_alpha_s: 0.2
+initial_mode: G
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip_fixed/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5367
+data:
+  _target_: src.datasets.cifar100.build_cifar100_loaders
+  root: ./data
+  batch_size: 128
+  num_workers: 4
+  pin_memory: true
+model:
+  name: mobilenetv3_small_075
+  num_classes: 100
+distill:
+  lambda_kd: 0.7
+  tau_kd: 4.0
+  tau_ctrl: 1.0
+optim:
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 0.0005
+  epochs: 240
+  warmup_epochs: 20
+perf:
+  amp: bf16
+  compile: false
+  cudnn_benchmark: true
+  tf32: true
+seed: 1
+device: cuda
+flip_epochs:
+- 80
+- 160
+base_alpha_s: 0.2
+initial_mode: G
+cache_g: cache/Tg/logits.pt
+cache_s: cache/V2/logits.pt
+probe_g: cache/Tg/probe.pt
+probe_s: cache/V2/probe.pt
+output_dir: outputs/_sprint/flip_fixed/s1
+train:
+  checkpoint_every_epochs: 20
+
+[eval] full-test top1=0.5367
+[2026-05-04 15:54:02] Phase 5: OOD eval
+[2026-05-04 15:54:02] Phase 5: OOD eval
+[2026-05-04 15:54:02]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip_fixed/s0
+[2026-05-04 15:54:02]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip_fixed/s0
+[eval] clean top1=0.5397
+[eval] gaussian_noise       mean=0.2629
+[eval] shot_noise           mean=0.3118
+[eval] impulse_noise        mean=0.2283
+[eval] defocus_blur         mean=0.4328
+[eval] glass_blur           mean=0.3216
+[eval] motion_blur          mean=0.4013
+[eval] zoom_blur            mean=0.4122
+[eval] snow                 mean=0.4038
+[eval] frost                mean=0.3669
+[eval] fog                  mean=0.3550
+[eval] brightness           mean=0.4925
+[eval] contrast             mean=0.2761
+[eval] elastic_transform    mean=0.4557
+[eval] pixelate             mean=0.5040
+[eval] jpeg_compression     mean=0.4735
+[eval] speckle_noise        mean=0.3106
+[eval] gaussian_blur        mean=0.3909
+[eval] spatter              mean=0.4360
+[eval] saturate             mean=0.3772
+[eval] clean=0.5397  mCA=0.37963684210526316  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s0/ood_eval.json
+[eval] clean top1=0.5397
+[eval] gaussian_noise       mean=0.2629
+[eval] shot_noise           mean=0.3118
+[eval] impulse_noise        mean=0.2283
+[eval] defocus_blur         mean=0.4328
+[eval] glass_blur           mean=0.3216
+[eval] motion_blur          mean=0.4013
+[eval] zoom_blur            mean=0.4122
+[eval] snow                 mean=0.4038
+[eval] frost                mean=0.3669
+[eval] fog                  mean=0.3550
+[eval] brightness           mean=0.4925
+[eval] contrast             mean=0.2761
+[eval] elastic_transform    mean=0.4557
+[eval] pixelate             mean=0.5040
+[eval] jpeg_compression     mean=0.4735
+[eval] speckle_noise        mean=0.3106
+[eval] gaussian_blur        mean=0.3909
+[eval] spatter              mean=0.4360
+[eval] saturate             mean=0.3772
+[eval] clean=0.5397  mCA=0.37963684210526316  saved outputs\ood_eval\s0/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s0/ood_eval.json
+[2026-05-04 15:55:57]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip_fixed/s1
+[2026-05-04 15:55:57]   ood eval: /c/Users/Hamda/OneDrive/Documents/4 - TinyML/outputs/_sprint/flip_fixed/s1
+[eval] clean top1=0.5371
+[eval] gaussian_noise       mean=0.2534
+[eval] shot_noise           mean=0.3074
+[eval] impulse_noise        mean=0.2393
+[eval] defocus_blur         mean=0.4326
+[eval] glass_blur           mean=0.3449
+[eval] motion_blur          mean=0.3918
+[eval] zoom_blur            mean=0.4021
+[eval] snow                 mean=0.3880
+[eval] frost                mean=0.3667
+[eval] fog                  mean=0.3507
+[eval] brightness           mean=0.4825
+[eval] contrast             mean=0.2624
+[eval] elastic_transform    mean=0.4501
+[eval] pixelate             mean=0.4663
+[eval] jpeg_compression     mean=0.4837
+[eval] speckle_noise        mean=0.3043
+[eval] gaussian_blur        mean=0.3917
+[eval] spatter              mean=0.4495
+[eval] saturate             mean=0.3779
+[eval] clean=0.5371  mCA=0.3760631578947368  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s1/ood_eval.json
+[eval] clean top1=0.5371
+[eval] gaussian_noise       mean=0.2534
+[eval] shot_noise           mean=0.3074
+[eval] impulse_noise        mean=0.2393
+[eval] defocus_blur         mean=0.4326
+[eval] glass_blur           mean=0.3449
+[eval] motion_blur          mean=0.3918
+[eval] zoom_blur            mean=0.4021
+[eval] snow                 mean=0.3880
+[eval] frost                mean=0.3667
+[eval] fog                  mean=0.3507
+[eval] brightness           mean=0.4825
+[eval] contrast             mean=0.2624
+[eval] elastic_transform    mean=0.4501
+[eval] pixelate             mean=0.4663
+[eval] jpeg_compression     mean=0.4837
+[eval] speckle_noise        mean=0.3043
+[eval] gaussian_blur        mean=0.3917
+[eval] spatter              mean=0.4495
+[eval] saturate             mean=0.3779
+[eval] clean=0.5371  mCA=0.3760631578947368  saved outputs\ood_eval\s1/eval.json + C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s1/ood_eval.json
+[2026-05-04 15:57:51] Phase 6: Per-run charts
+[2026-05-04 15:57:51] Phase 6: Per-run charts
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1\figs
+[charts] wrote into C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1\figs
+[2026-05-04 15:58:14] Phase 7: Aggregate Tier-1
+[2026-05-04 15:58:14] Phase 7: Aggregate Tier-1
+[charts] wrote outputs/_report/cmp_methods_t1.png
+[csv] outputs/_report/tier1_metrics.csv outputs/_report/tier1_summary.csv outputs/_report/tier1_paired.csv
+[charts] wrote outputs/_report/cmp_methods_t1.png
+[csv] outputs/_report/tier1_metrics.csv outputs/_report/tier1_summary.csv outputs/_report/tier1_paired.csv
+[2026-05-04 15:58:24] Phase 8: Aggregate Tier-2
+[2026-05-04 15:58:24] Phase 8: Aggregate Tier-2
+[charts] wrote outputs/_report/cmp_methods_t2.png
+[csv] outputs/_report/tier2_metrics.csv outputs/_report/tier2_summary.csv outputs/_report/tier2_paired.csv
+[charts] wrote outputs/_report/cmp_methods_t2.png
+[csv] outputs/_report/tier2_metrics.csv outputs/_report/tier2_summary.csv outputs/_report/tier2_paired.csv
+[2026-05-04 15:58:26] ===== SPRINT DONE =====
+[2026-05-04 15:58:26] ===== SPRINT DONE =====

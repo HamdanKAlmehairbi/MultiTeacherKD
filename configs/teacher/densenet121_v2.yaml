@@ -1,0 +1,8 @@
+name: densenet121
+pretrained: false
+num_classes: 100
+augmentation: heavy
+init_from: null
+role: specialist_v2
+mining:
+  enabled: false

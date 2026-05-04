@@ -1,0 +1,4 @@
+# Vanilla KD (Hinton 2015). Phase 04+ will introduce three-way temperature
+# separation (tau_eval, tau_kd, tau_ctrl). Here only tau_kd matters.
+lambda_kd: 0.7
+tau_kd: 4.0

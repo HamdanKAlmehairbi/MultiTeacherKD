@@ -1,0 +1,28 @@
+# Tier-2 audit-fix manifest. The init_alpha for tuned_smcg is filled in
+# automatically after the SMCG tuner runs (scripts/tune_smcg_gate.py writes
+# outputs/_smcg_tune/gate_init.pt and tune.jsonl); a small post-step below
+# patches this manifest before launch.
+common:
+  cache_g: cache/Tg/logits.pt
+  cache_s: cache/V2/logits.pt
+  probe_g: cache/Tg/probe.pt
+  probe_s: cache/V2/probe.pt
+  optim.epochs: 240
+  +train.checkpoint_every_epochs: 20
+
+jobs:
+  # T2a: Tuned-SMCG (init_alpha from offline tuner; placeholder will be replaced)
+  - {name: tuned-smcg-s0, method: tuned_smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/tuned_smcg/s0,
+     overrides: {seed: 0, +distill.init_alpha: 0.3}}
+  - {name: tuned-smcg-s1, method: tuned_smcg, script: scripts/train_smcg.py,
+     output_dir: outputs/_sprint/tuned_smcg/s1,
+     overrides: {seed: 1, +distill.init_alpha: 0.3}}
+
+  # T2b: Fixed-schedule Flip (no CKA trigger; flips at fixed epochs 80, 160)
+  - {name: flip-fixed-s0, method: flip_fixed, script: scripts/train_flip_fixed.py,
+     output_dir: outputs/_sprint/flip_fixed/s0,
+     overrides: {seed: 0, +flip_epochs: '[80,160]'}}
+  - {name: flip-fixed-s1, method: flip_fixed, script: scripts/train_flip_fixed.py,
+     output_dir: outputs/_sprint/flip_fixed/s1,
+     overrides: {seed: 1, +flip_epochs: '[80,160]'}}

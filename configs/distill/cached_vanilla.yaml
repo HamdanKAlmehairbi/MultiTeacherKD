@@ -1,0 +1,3 @@
+lambda_kd: 0.7
+tau_kd: 4.0
+which_teacher: g   # 'g' or 's'

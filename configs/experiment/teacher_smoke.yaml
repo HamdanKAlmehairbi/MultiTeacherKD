@@ -1,0 +1,7 @@
+# @package _global_
+teacher_train:
+  epochs: 2
+  warmup_epochs: 0
+data:
+  num_workers: 0
+smoke: true

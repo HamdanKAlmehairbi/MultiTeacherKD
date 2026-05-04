@@ -1,0 +1,8 @@
+# @package _global_
+# Full headline schedule per PRE_REGISTRATION §4: 240 epochs CIFAR-100.
+optim:
+  epochs: 240
+  warmup_epochs: 20
+data:
+  num_workers: 4
+smoke: false

@@ -1,0 +1,8 @@
+# @package _global_
+# 60-epoch pilot for 3-seed comparison; longer than real_pilot for cosine LR to engage.
+optim:
+  epochs: 60
+  warmup_epochs: 5
+data:
+  num_workers: 4
+smoke: false

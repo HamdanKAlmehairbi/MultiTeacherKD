@@ -1,0 +1,5 @@
+method,run_dir,clean_top1,mca
+tuned_smcg,outputs\_sprint\tuned_smcg\s0,,0.37864526315789476
+tuned_smcg,outputs\_sprint\tuned_smcg\s1,,0.36608842105263156
+flip_fixed,outputs\_sprint\flip_fixed\s0,0.5399,0.37963684210526316
+flip_fixed,outputs\_sprint\flip_fixed\s1,0.5367,0.3760631578947368

@@ -1,0 +1,20 @@
+common:
+  cache_g: cache/Tg/logits.pt
+  cache_s: cache/V2/logits.pt
+  probe_g: cache/Tg/probe.pt
+  probe_s: cache/V2/probe.pt
+  optim.epochs: 2
+  optim.warmup_epochs: 1
+  +train.checkpoint_every_epochs: 1
+
+jobs:
+  - name: smoke-bcd-s0
+    script: scripts/train_bcd.py
+    output_dir: outputs/_smoke/orch/bcd_s0
+    overrides:
+      seed: 0
+  - name: smoke-flip-s0
+    script: scripts/train_flip.py
+    output_dir: outputs/_smoke/orch/flip_s0
+    overrides:
+      seed: 0

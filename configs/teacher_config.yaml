@@ -1,0 +1,16 @@
+defaults:
+  - data: cifar100
+  - teacher: resnet50_cifar
+  - teacher_train: cifar
+  - perf: fast
+  - _self_
+
+seed: 42
+device: cuda
+output_dir: outputs/teacher/${teacher.role}/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

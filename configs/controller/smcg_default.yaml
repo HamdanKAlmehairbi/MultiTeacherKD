@@ -1,0 +1,4 @@
+check_interval_K: 200
+ema_beta: 0.9
+tau_ctrl: 1.0
+gate_lr_scale: 0.1

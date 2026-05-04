@@ -1,0 +1,20 @@
+method,label,clean_top1,mca,run_dir
+bcd,s0,0.5385,0.3913052631578947,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s0
+bcd,s1,0.5389,0.37845894736842106,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\bcd\s1
+bcd,s42,0.5495,0.38025473684210526,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\bcd\2026-04-18\06-11-38
+flip,s0,0.5225,0.3814673684210526,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s0
+flip,s1,0.5291,0.37435894736842107,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s1
+flip,s2,0.5405,0.3693557894736842,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s2
+flip,s3,0.5298,0.3663368421052632,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip\s3
+flip,s42,0.5224,0.40444526315789475,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\flip\2026-04-22\15-38-30
+flip_fixed,s0,0.5397,0.37963684210526316,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s0
+flip_fixed,s1,0.5371,0.3760631578947368,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\flip_fixed\s1
+smcg,s0,0.5225,0.39285473684210526,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s0
+smcg,s1,0.5255,0.37636315789473684,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s1
+smcg,s2,0.5453,0.3691115789473684,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s2
+smcg,s3,0.5213,0.3952052631578947,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\smcg\s3
+smcg,s42,0.5232,0.39322842105263156,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\smcg\2026-04-18\10-39-51
+static,s42,0.5355,0.3751557894736842,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\static_avg\2026-04-22\17-01-02
+tuned_smcg,s0,0.5456,0.37864526315789476,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s0
+tuned_smcg,s1,0.5403,0.36608842105263156,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\_sprint\tuned_smcg\s1
+vanilla,s42,0.5252,0.36472736842105263,C:\Users\Hamda\OneDrive\Documents\4 - TinyML\outputs\cached_kd\2026-04-22\16-28-17

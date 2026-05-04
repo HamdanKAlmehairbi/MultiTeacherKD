@@ -1,0 +1,9 @@
+# @package _global_
+# First real-teacher pilot: 30 epochs, 5 warmup. Small enough for fast iteration,
+# long enough to exercise the controller multiple times.
+optim:
+  epochs: 30
+  warmup_epochs: 5
+data:
+  num_workers: 4
+smoke: false

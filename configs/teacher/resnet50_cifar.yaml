@@ -1,0 +1,8 @@
+name: resnet50
+pretrained: false
+num_classes: 100
+augmentation: light
+init_from: null
+role: generalist
+mining:
+  enabled: false

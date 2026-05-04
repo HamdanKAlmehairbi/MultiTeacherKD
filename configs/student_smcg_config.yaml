@@ -1,0 +1,26 @@
+defaults:
+  - data: cifar100
+  - model: mobilenetv3_small
+  - distill: smcg
+  - controller: smcg_default
+  - optim: sgd_cosine_cifar
+  - perf: fast
+  - _self_
+
+seed: 42
+device: cuda
+
+teacher_g_ckpt: null
+teacher_s_ckpt: null
+cache_g: null
+cache_s: null
+probe_g: null
+probe_s: null
+
+output_dir: outputs/smcg/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: false

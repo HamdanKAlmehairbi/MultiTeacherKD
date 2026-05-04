@@ -1,0 +1,4 @@
+lambda_kd: 0.7
+tau_kd: 4.0
+tau_ctrl: 1.0
+tau_eval: 1.0
